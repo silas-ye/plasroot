@@ -1,0 +1,14 @@
+# Netlify 部署配置：纯静态站点，根目录直接发布
+[build]
+  publish = "."
+
+# Service Worker 必须允许浏览器及时拿到新版本，否则离线缓存不会更新
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
