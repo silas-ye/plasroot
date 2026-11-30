@@ -216,6 +216,17 @@ netlify deploy --prod --dir=.
 <meta http-equiv="refresh" content="0; url=../new-slug/">
 ```
 
+### 花名册不进公开仓库
+
+`cards.json` 含每个人的姓名/电话/邮箱，已加入 `.gitignore`，**只存在你本机**。
+仓库里留的是 `cards.example.json` 模板；换机器工作时先复制一份：
+
+```bash
+cp cards.example.json cards.json
+```
+
+> 因为 GitHub Pages 会把分支里的所有文件都公开托管，花名册一旦提交就等于公开通讯录。
+
 ### 新增一张名片
 
 1. 在 `cards.json` 的 `cards` 数组里追加一条（照 `_示例_新增一张名片时照这个写`）；
