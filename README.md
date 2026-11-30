@@ -196,6 +196,51 @@ netlify deploy --prod --dir=.
 
 ---
 
+## 6.5 多张名片与网址管理
+
+仓库根目录 = 根名片（销售团队那张），每位业务员一张子名片，**子目录名就是网址**。
+
+| 角色 | 目录 | 网址 |
+| --- | --- | --- |
+| 根名片 | `/` | `https://silas-ye.github.io/plasroot/` |
+| 子名片 | `/<slug>/` | `https://silas-ye.github.io/plasroot/<slug>/` |
+
+### slug 规则
+
+- 只允许小写字母、数字、连字符，2-30 位；
+- 推荐 `姓名拼音`（`wang-wei`）或 `姓名-工号`（`sales-02`）；
+- 保留字不能用：`assets` `css` `js` `tools` `dist` `cards` `qr` `index` `api`；
+- **发布后不要改名**。确需改名，在旧目录留一个跳转页：
+
+```html
+<meta http-equiv="refresh" content="0; url=../new-slug/">
+```
+
+### 新增一张名片
+
+1. 在 `cards.json` 的 `cards` 数组里追加一条（照 `_示例_新增一张名片时照这个写`）；
+2. 头像放 `assets/`，填 `avatar` 字段（不填则沿用默认 logo）；
+3. 生成并写入仓库：
+
+```bash
+python tools/build-multicard.py --publish
+git add -A && git commit -m "feat: 新增 <name> 名片" && git push
+```
+
+`--publish` 会顺带更新根目录的 `URLS.md`（地址总清单）和每张卡的版本号。
+
+### 生成物说明
+
+- 每张子名片是**独立目录**，自带 `css/ js/ assets/ sw.js manifest`，可整目录打包发给本人，也能单独部署；
+- 子名片自动写入 `<meta name="robots" content="noindex, nofollow">`，不会被搜索引擎收录；根名片保留收录；
+- Service Worker 缓存键按 slug 隔离：`card-v1.8.4` / `card-wang-wei-v1.8.4`，改一张不会让别人的缓存失效；
+- 只预览不写仓库：`python tools/build-multicard.py`（输出到同级 `dist/`）。
+
+### 发版影响面
+
+改 `site.version` 后重新 `--publish`，全部名片统一升版本，各自缓存键一起变；只改某人的电话也照样整体升一版最省事。
+
+---
 ## 7. 可选：访问密码（了解它的边界）
 
 `config.lock.enabled = true` 后会先显示密码框，校验用的是 **SHA-256 哈希**（不存明文），解锁状态只存在当前标签页的 `sessionStorage`。
