@@ -8,19 +8,22 @@
  * 改动页面后：把 VERSION 加一，用户端会出现「发现新版本」按钮。
  * ========================================================================= */
 
-var VERSION = 'v1.1.0';
+var VERSION = 'v1.5.9';
+var BUILD = '1.5.9';
 var CACHE = 'card-' + VERSION;
 
 var ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/style.css',
-  './js/config.js',
-  './js/vcard.js',
-  './js/qr.js',
-  './js/qr-tables.js',
-  './js/app.js',
+  './css/style.css?v=1.5.9',
+  './js/config.js?v=1.5.9',
+  './js/i18n-extra.js?v=1.5.9',
+  './js/i18n.js?v=1.5.9',
+  './js/vcard.js?v=1.5.9',
+  './js/qr.js?v=1.5.9',
+  './js/qr-tables.js?v=1.5.9',
+  './js/app.js?v=1.5.9',
   './assets/avatar.png',
   './assets/logo-mark.svg',
   './assets/icons/favicon.svg',
@@ -35,6 +38,9 @@ var ASSETS = [
 
 /* ---------------- 安装：逐个预缓存，单个失败不影响整体 ---------------- */
 self.addEventListener('install', function (event) {
+  /* 新版本装好立刻接管：否则访客要等所有旧标签页关闭才更新，
+     表现就是「改了内容但预览还是旧的」。 */
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
       return Promise.all(
@@ -75,7 +81,10 @@ self.addEventListener('fetch', function (event) {
   var url = new URL(request.url);
   if (url.origin !== self.location.origin) return; // 站外资源交给浏览器
 
-  if (request.mode === 'navigate') {
+  /* 页面、样式、脚本一律先走网络：否则改了内容访客会长时间看到旧版本。
+     图片和字体体积大、变动少，仍用缓存优先 + 后台更新。 */
+  var dest = request.destination;
+  if (request.mode === 'navigate' || dest === 'style' || dest === 'script' || dest === 'worker') {
     event.respondWith(networkFirst(request));
   } else {
     event.respondWith(staleWhileRevalidate(request));

@@ -7,7 +7,7 @@ const path = require('path');
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const PORT = Number(process.argv[2] || 9430);
 const BASE = 'http://127.0.0.1:8080/';
-const OUT = __dirname;
+const OUT = process.argv[3] ? path.resolve(process.argv[3]) : path.join(os.tmpdir(), 'snapshot.json');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 class CDP {
@@ -60,30 +60,39 @@ async function main() {
     const payload = {
       vcard: window.VCard.build(window.CARD),
       fileName: window.VCard.fileName(window.CARD),
+      cardInfo: (function () {
+        var c = window.CARD.contact || {};
+        var todo = '待补充';
+        var wa = ((c.whatsapp && c.whatsapp.display) || '').trim();
+        var wc = (c.wechat || '').trim();
+        var em = (c.email || '').trim();
+        var ph = ((c.phone && c.phone.display) || '').trim();
+        return [
+          'WHATSAPP: ' + (wa || todo),
+          'WECHAT: ' + (wc || todo),
+          'EMAIL: ' + (em || todo),
+          'PHONE / CALL: ' + (ph || todo)
+        ].join(String.fromCharCode(10));
+      })(),
       compact: window.VCard.build(window.CARD, { compact: true }),
-      url: window.CARD.site && window.CARD.site.url ? window.CARD.site.url : location.href,
     };
     const canvas = document.querySelector('#qrCanvas');
-    const paint = (text) => {
-      window.MiniQR.render(canvas, text, { level: 'M', pixelSize: 480, margin: 4, light: '#ffffff', dark: '#0e0d0b' });
-      return canvas.toDataURL('image/png');
-    };
-    const vcardPng = paint(payload.compact);
-    const urlPng = paint(payload.url);
+    window.MiniQR.render(canvas, payload.compact, {
+      level: 'M', pixelSize: 480, margin: 4, light: '#ffffff', dark: '#0e0d0b',
+    });
     return {
       html: document.documentElement.outerHTML,
-      vcardPng,
-      urlPng,
+      vcardPng: canvas.toDataURL('image/png'),
       vcard: payload.vcard,
       fileName: payload.fileName,
-      url: payload.url,
+      cardInfo: payload.cardInfo,
     };
   })()`);
 
-  fs.writeFileSync(path.join(OUT, 'snapshot.json'), JSON.stringify(data), 'utf8');
+  fs.writeFileSync(OUT, JSON.stringify(data), 'utf8');
   console.log('html bytes:', Buffer.byteLength(data.html),
     '| vcard png:', Math.round(data.vcardPng.length / 1024) + 'KB',
-    '| url png:', Math.round(data.urlPng.length / 1024) + 'KB');
+    '| cardInfo:', JSON.stringify(data.cardInfo).slice(0, 60));
   console.log('errors:', cdp.errors.length);
   ws.close();
   child.kill();

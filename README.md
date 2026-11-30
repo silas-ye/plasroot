@@ -256,7 +256,7 @@ crypto.subtle.digest('SHA-256', new TextEncoder().encode('你的密码'))
 python -m http.server 8080
 
 # 2) 抓一份渲染后的 DOM + 二维码 PNG（需要 node + Edge/Chrome）
-node tools/snapshot.js
+node tools/snapshot.js ../_verify/snapshot.json
 
 # 3) 组装单文件版
 python tools/build-standalone.py _verify/snapshot.json ../plasroot-card.html

@@ -1,12 +1,12 @@
 /* =========================================================================
  * config.js — 名片唯一数据源
- * 内容来源：阿里巴巴国际站店铺预览页（Henan Plasroot New Materials Co., Ltd.）
+ * 内容来源：阿里巴巴国际站店铺预览页（DAZI (LUOYANG) IMPORT AND EXPORT CO., LTD.）
  * 已知空缺：页面未展示联系人姓名 / 电话 / 邮箱 / 微信，这几项先用占位，
  *          拿到后填进 person.name 与 contact.*，页面会自动隐藏空字段。
  * ========================================================================= */
 window.CARD = {
   meta: {
-    version: '1.1.0',
+    version: '1.5.9',
     updatedAt: '2026-11-28',
     themeColor: '#0E0D0B',
   },
@@ -18,15 +18,14 @@ window.CARD = {
     initials: 'PR',
     title: 'International Sales · Plastic Raw Materials',
     role: 'PP · PE · PS · ABS · PP Jumbo Bag',
-    company: 'Henan Plasroot New Materials Co., Ltd.',
+    company: 'DAZI (LUOYANG) IMPORT AND EXPORT CO., LTD.',
     companyShort: 'PLASROOT',
     department: 'International Sales',
     location: 'Luoyang, Henan, China',
     timezone: 'GMT+8',
     bio:
-      '河南普拉斯鲁特新材料，洛阳大梓塑料全资子公司：4 座现代化工厂 + 柬埔寨海外基地，' +
-      '含 10 万级无尘车间。提供 PP / PE / PS / ABS 塑胶原料一站式采购与技术咨询，' +
-      '常备 1200+ 品类，通过 ISO 9001 / 14001 / OHSAS 18001 / 22000 体系认证，产品出口 80+ 国家。',
+      '4 座工厂 + 柬埔寨基地，10 万级无尘车间；' +
+      'PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。',
   },
 
   contact: {
@@ -41,34 +40,42 @@ window.CARD = {
   contactItems: [
     { icon: 'pin', label: '地址 / Address', value: 'Luoyang, Henan, China', copy: 'Luoyang, Henan, China' },
     { icon: 'check', label: '认证 / Certifications', value: 'ISO 9001 · 14001 · OHSAS 18001 · 22000（Intertek 审核）', copy: 'ISO 9001 / ISO 14001 / OHSAS 18001 / ISO 22000 — verified by Intertek' },
-    { icon: 'globe', label: '主营 / Main Lines', value: 'PP · PE · PS · ABS 颗粒 / PP 集装袋', copy: 'PP / PE / PS / ABS granules, PP jumbo bag' },
-    { icon: 'chat', label: '响应 / Response', value: '≤2h 报价响应 · Trade Assurance', copy: 'Response within 2 hours · Trade Assurance' },
+    { icon: 'globe', label: '主营 / Main Lines', value: 'PP · PE · ABS · PVC · PET · PC · POM · EVA · SBS · POE', copy: 'PP · PE · ABS · PVC · PET · PC · POM · EVA · SBS · POE' },
+    { icon: 'chat', label: '响应 / Response', value: '≤1h 报价响应 · 交易保障', copy: 'Response within 1 hour · Trade Assurance' },
   ],
 
   stats: [
-    { value: '2022', label: '成立年份' },
+    { value: '2014', label: '成立年份' },
     { value: '80+', label: '出口国家' },
     { value: '1200+', label: '塑料品类' },
   ],
 
   facts: [
-    { k: '主营', v: 'PP / PE / PS / ABS 颗粒 · PP 集装袋' },
-    { k: '基地', v: '洛阳 4 座工厂 + 柬埔寨海外工厂' },
-    { k: '车间', v: '10 万级无尘车间（PP 集装袋）' },
-    { k: '认证', v: 'ISO 9001 / 14001 / OHSAS 18001 / 22000' },
-    { k: '交付', v: 'Trade Assurance · IMDG 合规 · 原厂检测报告' },
-    { k: '口碑', v: '60%+ 复购率 · 100% 准时交付 · 7×24h 售后' },
+    { k: '主营', v: 'PP · PE · ABS · PVC · PET · PC · POM · EVA · SBS · POE' },
+    { k: '基地', v: 'Luoyang 30,000–50,000 m² + Cambodia plant' },
+    { k: '团队', v: '301–500 staff · in-house R&D · 5–10 QA/QC' },
+    { k: '车间', v: 'Class 100k cleanroom (PP jumbo bags)' },
+    { k: '认证', v: 'ISO 9001 / 14001 / OHSAS 18001 / 22000 (Intertek)' },
+    { k: '交付', v: 'T/T · L/C · Escrow · FOB / CIF / EXW' },
+    { k: '经验', v: 'Since 2014 · 10+ years polymer export' },
   ],
 
   badges: ['INTERTEK VERIFIED', 'ISO 9001 · 14001', 'IMDG COMPLIANT', 'TRADE ASSURANCE'],
 
   capabilities: [
-    'PP Granules', 'PE Granules', 'PS (GPPS)', 'ABS Granules', 'PP Jumbo Bag', 'OEM / ODM',
+    'PP', 'PE', 'ABS', 'PVC', 'PET', 'PC', 'POM', 'EVA', 'SBS', 'POE', 'Custom Compound',
   ],
+
+  /* 底部橙色报价区（04）：文案可改，联系卡由 contact.* 自动生成 */
+  quote: {
+    eyebrow: '04 · QUOTE',
+    title: 'Request a Quote & Loading Plan.',
+    lead: '告诉我目标市场、数量和牌号要求，我会回你 CIF 报价、包装方案与交期；常备 1200+ 品类，样品可快速寄送。',
+  },
 
   site: {
     // 部署后填真实地址；留空时二维码「本页链接」自动使用当前页面 URL
-    url: '',
+    url: 'https://silas-ye.github.io/plasroot-card/',
     title: 'PLASROOT · 电子名片',
   },
 

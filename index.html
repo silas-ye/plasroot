@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PLASROOT — Henan Plasroot New Materials 电子名片</title>
-<meta name="description" content="河南普拉斯鲁特新材料（PLASROOT）：PP / PE / PS / ABS 塑胶原料一站式供应，ISO 9001 · 14001 · OHSAS 18001 · 22000，出口 80+ 国家。离线可查看的电子名片，扫码即存联系人。">
+<title>PLASROOT — DAZI (LUOYANG) IMPORT AND EXPORT CO., LTD. 电子名片</title>
+<meta name="description" content="DAZI (LUOYANG) IMPORT AND EXPORT CO., LTD.（PLASROOT）：PP / PE / PS / ABS 塑胶原料一站式供应，ISO 9001 · 14001 · OHSAS 18001 · 22000，出口 80+ 国家。离线可查看的电子名片，扫码即存联系人。">
 <meta name="theme-color" content="#0E0D0B">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="profile">
@@ -20,7 +20,7 @@
 <meta name="apple-mobile-web-app-title" content="PLASROOT 名片">
 <link rel="preload" href="assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-var-400-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=1.5.9">
 </head>
 <body>
 
@@ -71,11 +71,23 @@
   <section class="card" aria-labelledby="personName">
     <div class="card__texture" aria-hidden="true"></div>
     <div class="card__main">
+      <!-- 语言切换：10 种常用语言，选择结果存在本机 -->
+      <div class="langbar" id="langbar">
+        <button class="langbar__btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <svg class="langbar__icon" aria-hidden="true"><use href="#i-globe"/></svg>
+          <span class="langbar__current" id="langCurrent">简体中文</span>
+          <svg class="langbar__caret" viewBox="0 0 10 6" aria-hidden="true">
+            <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="langmenu" id="langMenu" role="listbox" aria-label="Language" hidden></div>
+      </div>
+
       <p class="eyebrow">PLASTIC RAW MATERIALS <span>·</span> LUOYANG CN <span>·</span> GMT+8</p>
       <div class="ident">
         <div class="ident__avatar">
           <img id="avatar" src="assets/avatar.png" alt="PLASROOT 销售团队头像" width="104" height="104">
-          <span class="ident__stamp">2022<i>EST</i></span>
+          <span class="ident__stamp">2014<i>EST</i></span>
         </div>
         <div class="ident__body">
           <h1 class="ident__name" id="personName" data-bind="person.name">Sales Team</h1>
@@ -83,7 +95,7 @@
             <span data-bind="person.title">International Sales · Plastic Raw Materials</span>
             <em data-bind="person.role">PP · PE · PS · ABS · PP Jumbo Bag</em>
           </p>
-          <p class="ident__company" data-bind="person.company">Henan Plasroot New Materials Co., Ltd.</p>
+          <p class="ident__company" data-bind="person.company">DAZI (LUOYANG) IMPORT AND EXPORT CO., LTD.</p>
         </div>
       </div>
 
@@ -98,16 +110,26 @@
           <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp
         </a>
       </div>
+    </div>
 
+    <!-- 联系卡：紧跟姓名与按钮，客户第一眼就能看到全部联系方式 -->
+    <div class="hero__contacts">
+      <div class="hero__contacts-head">
+        <span class="hero__label">CONTACT DETAILS</span>
+        <span class="hero__hint">点 Copy 复制 · Chat / Call / Write 直接联系</span>
+      </div>
+      <div class="quote__cards" id="quoteCards"></div>
+    </div>
+
+    <!-- 成立时间 / 产能等背景数据，移到联系卡之后 -->
+    <div class="stats-row">
       <ul class="stats" id="stats"></ul>
+      <div class="stats-row__action" id="statsAction"></div>
     </div>
 
     <!-- 二维码：右侧纸卡，扫码即存联系人 -->
     <figure class="qrcard">
-      <div class="qrcard__tabs" role="tablist" aria-label="二维码内容">
-        <button class="tab is-active" role="tab" aria-selected="true" data-qr="vcard" type="button">联系人 vCard</button>
-        <button class="tab" role="tab" aria-selected="false" data-qr="url" type="button">本页链接</button>
-      </div>
+      <p class="qrcard__label">SCAN TO SAVE · vCard</p>
       <div class="qrcard__stage">
         <canvas id="qrCanvas" role="img" aria-label="联系人二维码"></canvas>
         <span class="crop crop--tl"></span><span class="crop crop--tr"></span>
@@ -117,7 +139,6 @@
       <p class="qrcard__meta" id="qrMeta">生成中…</p>
     </figure>
   </section>
-
   <!-- ===== 移动跑马灯：生产线关键词 ===== -->
   <div class="strip" aria-hidden="true">
     <div class="strip__track">
@@ -148,6 +169,21 @@
     </section>
   </div>
 
+  <!-- ===== 04 报价区：橙色版式（参考店铺 CONTACT 区块） ===== -->
+  <section class="quote" aria-labelledby="quoteTitle">
+    <div class="quote__intro">
+      <p class="eyebrow eyebrow--onfill" data-bind="quote.eyebrow">04 <span>·</span> QUOTE</p>
+      <h2 class="quote__title" id="quoteTitle" data-bind="quote.title">Request a Quote &amp; Loading Plan.</h2>
+      <p class="quote__lead" data-bind="quote.lead">Share your target market, quantity and spec — I will send back CIF estimates, packing plan and lead time.</p>
+      <div class="quote__cta" id="quoteCta"></div>
+    </div>
+    <div class="quote__aside">
+      <div class="quote__stat"><b>≤1h</b><span>报价响应</span></div>
+      <div class="quote__stat"><b>100%</b><span>准时交付</span></div>
+      <div class="quote__stat"><b>80%</b><span>客户复购</span></div>
+    </div>
+  </section>
+
   <footer class="foot">
     <div class="foot__left">
       <span class="foot__sw" id="swStatus"><span class="net__dot"></span><span id="swText">离线缓存准备中…</span></span>
@@ -166,11 +202,13 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/qr-tables.js"></script>
-<script src="js/qr.js"></script>
-<script src="js/vcard.js"></script>
-<script src="js/config.js"></script>
-<script src="js/app.js"></script>
+<script src="js/qr-tables.js?v=1.5.9"></script>
+<script src="js/qr.js?v=1.5.9"></script>
+<script src="js/vcard.js?v=1.5.9"></script>
+<script src="js/config.js?v=1.5.9"></script>
+<script src="js/i18n.js?v=1.5.9"></script>
+<script src="js/i18n-extra.js?v=1.5.9"></script>
+<script src="js/app.js?v=1.5.9"></script>
 </body>
 </html>
 

@@ -81,24 +81,17 @@
       }
     }
 
-    /* 电话与邮箱都还没填时，补一个「复制名片信息」，方便直接粘到聊天窗口 */
-    if (!(c.phone && c.phone.e164) && !c.email) {
-      var actions = $('.card__actions');
-      if (actions && !$('#copyCardBtn')) {
-        var btn = el('button', 'btn');
-        btn.type = 'button';
-        btn.id = 'copyCardBtn';
-        btn.appendChild(icon('i-copy'));
-        btn.appendChild(document.createTextNode('复制名片信息'));
-        btn.addEventListener('click', function () {
-          var lines = [(p.companyShort ? p.companyShort + ' — ' : '') + (p.company || '')];
-          (CARD.contactItems || []).forEach(function (item) {
-            if (item.value) lines.push(item.label.split(' / ')[0] + '：' + item.value);
-          });
-          copyText(lines.join('\n')).then(function () { toast('名片信息已复制，可直接粘贴发送'); });
-        });
-        actions.appendChild(btn);
-      }
+    /* 数据条右侧常驻「复制名片信息」：复制 WhatsApp / WeChat / Email / Phone */
+    var actions = $('#statsAction');
+    if (actions && !$('#copyCardBtn')) {
+      var btn = el('button', 'btn');
+      btn.type = 'button';
+      btn.id = 'copyCardBtn';
+      btn.dataset.copyCard = '1';   // 单文件版靠这个属性触发同款复制
+      btn.appendChild(icon('i-copy'));
+      btn.appendChild(document.createTextNode('复制名片信息'));
+      btn.addEventListener('click', function () { copyCardInfo(); });
+      actions.appendChild(btn);
     }
 
     document.title = (p.name || '电子名片') + ' — ' + (p.company || '') + ' 电子名片';
@@ -189,21 +182,7 @@
       list.appendChild(li);
     });
 
-    /* 电话与邮箱都还没填时，留一条明确的待补充提示，而不是假装有联系方式 */
-    var c = CARD.contact || {};
-    var hasPhone = !!(c.phone && c.phone.e164);
-    var hasEmail = !!c.email;
-    if (!hasPhone && !hasEmail) {
-      var todo = el('li', 'row row--todo');
-      var todoIcon = el('span', 'row__icon');
-      todoIcon.appendChild(icon('i-phone'));
-      todo.appendChild(todoIcon);
-      var todoBody = el('div');
-      todoBody.appendChild(el('div', 'row__label', '手机 / 邮箱 · 待补充'));
-      todoBody.appendChild(el('span', 'row__value', '联系方式稍后补充，可先用「复制名片信息」转发'));
-      todo.appendChild(todoBody);
-      list.appendChild(todo);
-    }
+    /* 电话邮箱未填时不再插入「待补充」占位行，下面那行 hint 已经说明了入口 */
   }
 
   function legacyCopy(text) {
@@ -245,19 +224,162 @@
     });
   }
 
-  /* ---------------- 二维码 ---------------- */
-  var qrMode = 'vcard';
+  /* ---------------- 复制整张名片 ---------------- */
+  function copyCardInfo() {
+    var c = CARD.contact || {};
+    var todo = '待补充';
+    var wa = ((c.whatsapp && c.whatsapp.display) || '').trim();
+    var wc = (c.wechat || '').trim();
+    var em = (c.email || '').trim();
+    var ph = ((c.phone && c.phone.display) || '').trim();
 
-  function qrPayload(mode) {
-    if (mode === 'url') return CARD.site && CARD.site.url ? CARD.site.url : location.href;
-    return window.VCard.build(CARD, { compact: true });
+    /* 固定输出四个渠道，没填的显示「待补充」，和卡片上的状态一致 */
+    var lines = [
+      'WHATSAPP: ' + (wa || todo),
+      'WECHAT: ' + (wc || todo),
+      'EMAIL: ' + (em || todo),
+      'PHONE / CALL: ' + (ph || todo),
+    ];
+
+    return copyText(lines.join('\n')).then(function () {
+      toast('已复制，可直接粘贴发送');
+    });
   }
 
-  function paintQR(mode) {
+  /* ---------------- 04 报价区 ---------------- */
+  function stripProtocol(url) {
+    return String(url || '').replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  }
+
+  function renderQuote() {
+    var grid = $('#quoteCards');
+    var cta = $('#quoteCta');
+    if (!grid) return;
+
+    var c = CARD.contact || {};
+    var wa = c.whatsapp || {};
+    var tel = c.phone || {};
+
+    var cards = [
+      {
+        label: 'WHATSAPP', icon: 'wa', action: 'Chat',
+        value: wa.number ? wa.display : '',
+        href: wa.number ? 'https://wa.me/' + wa.number : '',
+        copy: wa.number ? '+' + wa.number : '',
+      },
+      { label: 'WECHAT', icon: 'chat', value: c.wechat || '', action: '', copy: c.wechat || '' },
+      {
+        label: 'EMAIL', icon: 'mail', action: 'Write',
+        value: c.email || '',
+        href: c.email ? 'mailto:' + c.email : '',
+        copy: c.email || '',
+      },
+      {
+        label: 'PHONE / CALL', icon: 'phone', action: 'Call',
+        value: tel.display || '',
+        href: tel.e164 ? 'tel:' + tel.e164 : '',
+        copy: tel.e164 || '',
+      },
+      {
+        label: 'ONLINE SHOWROOM', icon: 'globe', action: 'Open showroom', wide: true,
+        value: stripProtocol(c.website),
+        href: c.website || '',
+      },
+    ];
+
+    cards.forEach(function (item) {
+      var todo = !item.value;
+      var card = el('article', 'qcard' + (item.wide ? ' qcard--wide' : '') + (todo ? ' qcard--todo' : ''));
+
+      var head = el('div', 'qcard__head');
+      head.appendChild(el('span', 'qcard__label', item.label));
+      var iconBox = el('span', 'qcard__icon');
+      iconBox.appendChild(icon('i-' + item.icon));
+      head.appendChild(iconBox);
+      card.appendChild(head);
+
+      card.appendChild(el('p', 'qcard__value', todo ? '待补充' : item.value));
+
+      if (!todo) {
+        var btns = el('div', 'qcard__btns');
+
+        if (item.action && item.href) {
+          var link = el('a', 'mini mini--solid', item.action);
+          link.href = item.href;
+          if (/^https?:/i.test(item.href)) {
+            link.target = '_blank';
+            link.rel = 'noopener';
+          }
+          btns.appendChild(link);
+        }
+
+        if (item.copy) {
+          var copyBtn = el('button', 'mini', item.action ? 'Copy' : 'Copy ID');
+          copyBtn.type = 'button';
+          copyBtn.dataset.copy = item.copy;   // 单文件版的通用脚本靠这个属性工作
+          copyBtn.addEventListener('click', function () {
+            copyText(item.copy).then(function () { toast('已复制：' + item.copy); });
+          });
+          btns.appendChild(copyBtn);
+        }
+
+        if (item.wide) {
+          var saveBtn = el('button', 'mini', 'Save contact card');
+          saveBtn.type = 'button';
+          saveBtn.dataset.save = 'vcard';
+          saveBtn.addEventListener('click', function () {
+            window.VCard.save(CARD).then(function (result) {
+              toast(result === 'shared' ? '已打开系统面板，选择通讯录保存' : '已下载 ' + window.VCard.fileName(CARD));
+            });
+          });
+          btns.appendChild(saveBtn);
+        }
+
+        card.appendChild(btns);
+      }
+
+      grid.appendChild(card);
+    });
+
+    /* 左侧按钮：有什么数据就出什么，一个都没有时退化为「复制名片信息」 */
+    if (cta) {
+      var items = [];
+      if (wa.number) items.push({ label: 'WhatsApp me', href: 'https://wa.me/' + wa.number, icon: 'wa' });
+      if (c.email) items.push({ label: 'Email', href: 'mailto:' + c.email, icon: 'mail' });
+      if (c.website) items.push({ label: 'Online showroom', href: c.website, icon: 'globe' });
+
+      items.forEach(function (item) {
+        var link = el('a', 'btn btn--paper');
+        link.href = item.href;
+        if (/^https?:/i.test(item.href)) {
+          link.target = '_blank';
+          link.rel = 'noopener';
+        }
+        link.appendChild(icon('i-' + item.icon));
+        link.appendChild(document.createTextNode(item.label));
+        cta.appendChild(link);
+      });
+
+      /* 没有联系方式时这里留空，复制入口已移到首屏数据条右侧 */
+    }
+
+    /* 报价区自带的小二维码（和主名片同内容，尺寸更小） */
+    var mini = $('#qrMini');
+    if (mini && window.MiniQR) {
+      try {
+        window.MiniQR.render(mini, window.VCard.build(CARD, { compact: true }), {
+          level: 'M', pixelSize: 320, margin: 2, light: '#ffffff', dark: '#0e0d0b',
+        });
+      } catch (e) { /* 内容过长时跳过 */ }
+    }
+  }
+
+  /* ---------------- 二维码（只放联系人 vCard） ---------------- */
+  function paintQR() {
     var canvas = $('#qrCanvas');
     if (!canvas || !window.MiniQR) return;
 
-    var payload = qrPayload(mode);
+    var payload = window.VCard.build(CARD, { compact: true });
     var qr;
     try {
       qr = window.MiniQR.render(canvas, payload, {
@@ -273,31 +395,6 @@
     }
 
     $('#qrMeta').textContent = 'V' + qr.version + ' · ' + qr.size + '×' + qr.size + ' · EC ' + qr.level;
-
-    var cap = $('#qrCap');
-    if (mode === 'url') {
-      var host = '';
-      try { host = new URL(payload).host; } catch (e) { host = '本页'; }
-      cap.textContent = '扫码打开 ' + host;
-    } else {
-      cap.textContent = '扫码保存联系人 · Scan to add';
-    }
-  }
-
-  function initQR() {
-    paintQR(qrMode);
-
-    $$('.tab').forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        qrMode = tab.dataset.qr;
-        $$('.tab').forEach(function (other) {
-          var active = other === tab;
-          other.classList.toggle('is-active', active);
-          other.setAttribute('aria-selected', String(active));
-        });
-        paintQR(qrMode);
-      });
-    });
   }
 
   /* ---------------- 保存联系人 ---------------- */
@@ -366,6 +463,10 @@
         document.documentElement.dataset.sw = 'ready';
         setSwText('离线缓存已就绪 · 断网可查看');
         if (reg.waiting) showUpdate(reg.waiting);
+
+        /* 每次打开都主动查一次更新：不然浏览器可能几小时都不去取新的 sw.js */
+        reg.update().catch(function () { /* 离线时忽略 */ });
+
         reg.addEventListener('updatefound', function () {
           var installing = reg.installing;
           if (!installing) return;
@@ -496,16 +597,153 @@
     renderContacts();
     initCopy();
     initSave();
-    initQR();
+    paintQR();
+    renderQuote();
     initGate();
     paintNet();
     initInstall();
     initRefresh();
     registerSW();
+    initLang();
 
     window.addEventListener('online', paintNet);
     window.addEventListener('offline', paintNet);
     document.documentElement.dataset.ready = 'true';
+  }
+
+  /* ---------------- 语言切换 ---------------- */
+  var LANG_KEY = 'card:lang';
+  var originalTexts = new WeakMap();
+
+  function collectTextNodes() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var parent = node.parentElement;
+        if (!parent) return NodeFilter.FILTER_REJECT;
+        if (/^(SCRIPT|STYLE|OPTION|TEXTAREA)$/.test(parent.tagName)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    var list = [];
+    var node;
+    while ((node = walker.nextNode())) list.push(node);
+    return list;
+  }
+
+  /* 以「中文原文」为 key 逐节点替换；原始文本存在 WeakMap 里，来回切换不会串味 */
+  function applyLang(code) {
+    var base = (window.I18N && window.I18N.dict[code]) || {};
+    var extra = (window.I18N && window.I18N.extra && window.I18N.extra[code]) || {};
+    collectTextNodes().forEach(function (node) {
+      if (!originalTexts.has(node)) originalTexts.set(node, node.nodeValue);
+      var source = originalTexts.get(node);
+      var key = source.trim();
+      var hit = extra[key] || base[key];
+      node.nodeValue = hit ? source.replace(key, function () { return hit; }) : source;
+    });
+    document.documentElement.lang = code;
+    document.documentElement.dir = (window.I18N && window.I18N.rtl.indexOf(code) >= 0) ? 'rtl' : 'ltr';
+  }
+
+  function initLang() {
+    if (!window.I18N) return;
+
+    var btn = $('#langBtn');
+    var menu = $('#langMenu');
+    var label = $('#langCurrent');
+    if (!btn || !menu || !label) return;
+
+    menu.innerHTML = '';   // 单文件版快照里已有一份菜单，先清空避免重复
+    var codes = window.I18N.langs.map(function (item) { return item.code; });
+
+    /* 菜单项由词典生成，加语言只需要改 i18n.js */
+    window.I18N.langs.forEach(function (lang) {
+      var item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'langmenu__item';
+      item.dataset.code = lang.code;
+      item.setAttribute('role', 'option');
+
+      var name = document.createElement('span');
+      name.textContent = lang.name;
+
+      var tag = document.createElement('em');
+      tag.textContent = lang.code.toUpperCase();
+
+      item.appendChild(name);
+      item.appendChild(tag);
+      menu.appendChild(item);
+    });
+
+    var saved = '';
+    try { saved = window.localStorage.getItem(LANG_KEY) || ''; } catch (e) { /* 忽略 */ }
+    var browser = String(navigator.language || 'zh').slice(0, 2).toLowerCase();
+    var initial = codes.indexOf(saved) >= 0 ? saved : (codes.indexOf(browser) >= 0 ? browser : 'zh');
+
+    function closeMenu(returnFocus) {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      if (returnFocus) btn.focus();
+    }
+
+    function openMenu() {
+      menu.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      var target = menu.querySelector('.is-active') || menu.firstElementChild;
+      if (target) target.focus();
+    }
+
+    function setLang(code, opts) {
+      var focusButton = !opts || opts.focus !== false;
+      var lang = window.I18N.langs.filter(function (item) { return item.code === code; })[0];
+
+      applyLang(code);
+      label.textContent = lang ? lang.name : code;
+
+      Array.prototype.forEach.call(menu.children, function (child) {
+        var on = child.dataset.code === code;
+        child.classList.toggle('is-active', on);
+        child.setAttribute('aria-selected', String(on));
+      });
+
+      try { window.localStorage.setItem(LANG_KEY, code); } catch (e) { /* 忽略 */ }
+      closeMenu(focusButton);
+    }
+
+    btn.addEventListener('click', function () {
+      if (menu.hidden) openMenu();
+      else closeMenu(false);
+    });
+
+    menu.addEventListener('click', function (event) {
+      var item = event.target.closest ? event.target.closest('.langmenu__item') : null;
+      if (item) setLang(item.dataset.code);
+    });
+
+    document.addEventListener('click', function (event) {
+      if (menu.hidden) return;
+      if (btn.contains(event.target) || menu.contains(event.target)) return;
+      closeMenu(false);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !menu.hidden) closeMenu(true);
+    });
+
+    menu.addEventListener('keydown', function (event) {
+      var items = Array.prototype.slice.call(menu.children);
+      var index = items.indexOf(document.activeElement);
+      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        items[(index + 1) % items.length].focus();
+      } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        items[(index - 1 + items.length) % items.length].focus();
+      }
+    });
+
+    setLang(initial, { focus: false });
   }
 
   if (document.readyState === 'loading') {
