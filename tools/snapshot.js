@@ -77,12 +77,16 @@ async function main() {
       compact: window.VCard.build(window.CARD, { compact: true }),
     };
     const canvas = document.querySelector('#qrCanvas');
-    window.MiniQR.render(canvas, payload.compact, {
-      level: 'M', pixelSize: 480, margin: 4, light: '#ffffff', dark: '#0e0d0b',
-    });
+    let vcardPng = '';
+    if (canvas) {
+      window.MiniQR.render(canvas, payload.compact, {
+        level: 'M', pixelSize: 480, margin: 4, light: '#ffffff', dark: '#0e0d0b',
+      });
+      vcardPng = canvas.toDataURL('image/png');
+    }
     return {
       html: document.documentElement.outerHTML,
-      vcardPng: canvas.toDataURL('image/png'),
+      vcardPng,
       vcard: payload.vcard,
       fileName: payload.fileName,
       cardInfo: payload.cardInfo,

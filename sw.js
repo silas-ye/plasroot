@@ -8,23 +8,26 @@
  * 改动页面后：把 VERSION 加一，用户端会出现「发现新版本」按钮。
  * ========================================================================= */
 
-var VERSION = 'v1.5.9';
-var BUILD = '1.5.9';
-var CACHE = 'card-' + VERSION;
+var VERSION = 'v1.8.4';
+var BUILD = '1.8.4';
+var SLUG = '';   // 多名片部署时由构建脚本注入（如 'wang'），保证同域下互不覆盖
+var PREFIX = 'card-' + (SLUG ? SLUG + '-' : '');
+var CACHE = PREFIX + VERSION;
 
 var ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/style.css?v=1.5.9',
-  './js/config.js?v=1.5.9',
-  './js/i18n-extra.js?v=1.5.9',
-  './js/i18n.js?v=1.5.9',
-  './js/vcard.js?v=1.5.9',
-  './js/qr.js?v=1.5.9',
-  './js/qr-tables.js?v=1.5.9',
-  './js/app.js?v=1.5.9',
+  './css/style.css?v=1.8.4',
+  './js/config.js?v=1.8.4',
+  './js/i18n-extra.js?v=1.8.4',
+  './js/i18n.js?v=1.8.4',
+  './js/vcard.js?v=1.8.4',
+  './js/qr.js?v=1.8.4',
+  './js/qr-tables.js?v=1.8.4',
+  './js/app.js?v=1.8.4',
   './assets/avatar.png',
+  './assets/brand-mark.png',
   './assets/logo-mark.svg',
   './assets/icons/favicon.svg',
   './assets/icons/icon-192.png',
@@ -62,7 +65,7 @@ self.addEventListener('activate', function (event) {
       .then(function (keys) {
         return Promise.all(
           keys.map(function (key) {
-            if (key !== CACHE && key.indexOf('card-') === 0) return caches.delete(key);
+            if (key !== CACHE && key.indexOf(PREFIX) === 0) return caches.delete(key);
             return null;
           })
         );
@@ -91,16 +94,11 @@ self.addEventListener('fetch', function (event) {
   }
 });
 
-function timeout(ms) {
-  return new Promise(function (_, reject) {
-    setTimeout(function () { reject(new Error('timeout')); }, ms);
-  });
-}
-
 function networkFirst(request) {
   return caches.open(CACHE).then(async function (cache) {
     try {
-      var response = await Promise.race([fetch(request), timeout(4000)]);
+      /* 不设超时回落：慢网下宁可多等一会儿，也不要拿旧页面糊弄访客 */
+      var response = await fetch(request, { cache: 'no-store' });
       if (response && response.ok) cache.put(request, response.clone());
       return response;
     } catch (err) {

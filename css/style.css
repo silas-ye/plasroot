@@ -196,7 +196,7 @@ a { color: inherit; }
   isolation: isolate;
   display: grid;
   /* 首屏顺序：身份 → 联系卡 → 成立数据 → 二维码 */
-  grid-template-areas: "main" "contacts" "stats" "qr";
+  grid-template-areas: "main" "contacts" "stats";
   gap: 20px;
   padding: 22px 20px 24px;
   border: 1px solid rgba(242, 238, 230, 0.13);
@@ -245,13 +245,12 @@ a { color: inherit; }
 }
 
 .hero__label {
-  font-size: 9px;
-  letter-spacing: 0.18em;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(242, 238, 230, 0.44);
+  color: rgba(242, 238, 230, 0.72);
 }
-
-.hero__hint { font-size: 10px; color: rgba(242, 238, 230, 0.3); }
 
 /* 头部：头像 + 身份 */
 .ident { display: flex; gap: 15px; align-items: center; }
@@ -264,7 +263,7 @@ a { color: inherit; }
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
-  padding: 3px;
+  padding: 0;
   background: var(--ink-3);
   border: 1px solid rgba(255, 90, 31, 0.55);
   box-shadow: 0 0 0 1px rgba(242, 238, 230, 0.07), 0 14px 34px -18px rgba(255, 90, 31, 0.75);
@@ -461,6 +460,9 @@ a { color: inherit; }
   margin-top: 22px;
 }
 
+/* 保存到通讯录已移除；电话/WhatsApp 都没填时整块不占位 */
+.card__actions:not(:has(.btn:not([hidden]))) { display: none; }
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -508,9 +510,10 @@ a { color: inherit; }
   border-top: 1px solid rgba(242, 238, 230, 0.09);
 }
 
+/* 三项数据靠左等距排列，右端留给「复制名片信息」 */
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   margin: 0;
   padding: 0;
@@ -541,6 +544,8 @@ a { color: inherit; }
 @media (max-width: 640px) {
   .stats-row { grid-template-columns: 1fr; gap: 12px; }
   .stats-row__action { align-items: stretch; }
+
+
 }
 
 .stats li { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -563,80 +568,6 @@ a { color: inherit; }
   color: var(--paper-dim);
 }
 
-/* ============================ 二维码纸卡 ============================ */
-.qrcard {
-  grid-area: qr;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 13px 12px;
-  border-radius: 16px;
-  background: linear-gradient(168deg, #f7f3ec, #e7e0d3);
-  color: #14110d;
-  box-shadow: 0 24px 46px -30px rgba(0, 0, 0, 0.95), inset 0 1px 0 #fff;
-}
-
-.qrcard__label {
-  width: 100%;
-  margin: 0;
-  padding: 5px 0 3px;
-  text-align: center;
-  font-family: var(--body);
-  font-weight: 600;
-  font-size: 8.5px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(20, 17, 13, 0.42);
-}
-
-.qrcard__stage {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  padding: 9px;
-  border-radius: 6px;
-  background: #fff;
-}
-
-#qrCanvas {
-  display: block;
-  width: 100%;
-  max-width: 218px;
-  height: auto;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-}
-
-.crop {
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  border: 2px solid var(--orange);
-  opacity: 0.85;
-}
-.crop--tl { top: -5px; left: -5px; border-right: 0; border-bottom: 0; }
-.crop--tr { top: -5px; right: -5px; border-left: 0; border-bottom: 0; }
-.crop--bl { bottom: -5px; left: -5px; border-right: 0; border-top: 0; }
-.crop--br { bottom: -5px; right: -5px; border-left: 0; border-top: 0; }
-
-.qrcard__cap {
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-align: center;
-  color: rgba(20, 17, 13, 0.78);
-}
-
-.qrcard__meta {
-  margin: 0;
-  font-size: 8.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(20, 17, 13, 0.42);
-}
 
 /* ============================ 跑马灯 ============================ */
 .strip {
@@ -651,17 +582,21 @@ a { color: inherit; }
 
 .strip__track {
   display: flex;
-  gap: 12px;
   width: max-content;
   font-family: var(--display);
   font-size: 12px;
   letter-spacing: 0.16em;
   white-space: nowrap;
   color: rgba(242, 238, 230, 0.4);
-  animation: slide 38s linear infinite;
+  animation: slide 30s linear infinite;
 }
 
-.strip__track b { color: var(--orange); font-weight: 400; }
+/* 分隔符跟着每一项走，保证任意一份序列的宽度完全一致，接缝处间距也相同 */
+.strip__track span::after {
+  content: '·';
+  margin: 0 13px;
+  color: rgba(255, 90, 31, 0.6);
+}
 
 /* ============================ 面板 ============================ */
 .grid {
@@ -1000,11 +935,16 @@ a { color: inherit; }
 
 .qcard__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
+/* 只有带复制按钮的卡片才需要给右上角让位 */
+.qcard__head:has(.qcard__copy) { padding-right: 26px; }
+
+.qcard--wide .qcard__head { padding-right: 0; }
+
 .qcard__label {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.1em;
-  color: rgba(27, 15, 8, 0.78);
+  color: #1b0f08;
 }
 
 .qcard__icon svg {
@@ -1015,6 +955,51 @@ a { color: inherit; }
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* 一键复制：绝对定位到卡片右上角，不占内容高度 */
+.qcard { position: relative; }
+
+.qcard__copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid rgba(27, 15, 8, 0.14);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.7);
+  color: rgba(27, 15, 8, 0.55);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.qcard__copy svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.qcard__copy:hover {
+  background: #ff5a1f;
+  border-color: #ff5a1f;
+  color: #fff;
+}
+
+.qcard__copy:active { transform: translateY(1px); }
+
+.qcard__copy:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: transparent;
 }
 
 .qcard__value {
@@ -1286,27 +1271,27 @@ a { color: inherit; }
   to { opacity: 1; transform: none; }
 }
 
+/* 轨道由 4 份相同序列组成，平移 1/4 恰好等于一份的宽度，循环首尾严丝合缝 */
 @keyframes slide {
-  to { transform: translateX(-50%); }
+  from { transform: translateX(0); }
+  to { transform: translateX(-25%); }
 }
 
 /* ============================ 断点 ============================ */
 @media (min-width: 560px) {
   .brand__tag { display: inline-block; }
   .card { padding: 26px 26px 28px; }
-  .qrcard { max-width: 320px; margin: 0 auto; }
+
 }
 
 @media (min-width: 880px) {
   .card {
-    grid-template-columns: minmax(0, 1fr) 220px;
-    /* 桌面：身份 + 二维码 并排；联系卡紧随其下，成立数据压到最后 */
+    grid-template-columns: minmax(0, 1fr);
+    /* 880–1023：空间不足以并列，仍按身份 → 联系卡 → 数据条纵向排列 */
     grid-template-areas:
-      "main qr"
-      "contacts contacts"
-      "stats stats";
-    align-items: center;
-    column-gap: 38px;
+      "main"
+      "contacts"
+      "stats";
     row-gap: 24px;
     padding: 34px 34px 36px;
   }
@@ -1315,20 +1300,7 @@ a { color: inherit; }
 
   .card__actions .btn--primary { flex: 0 0 auto; }
 
-  /* 二维码收窄，和左侧个人信息落在同一排 */
-  .qrcard {
-    max-width: none;
-    gap: 7px;
-    padding: 11px 11px 10px;
-    border-radius: 14px;
-    justify-content: center;
-  }
 
-  .qrcard__label { padding: 3px 0 1px; font-size: 8px; }
-  .qrcard__stage { padding: 7px; }
-  #qrCanvas { max-width: 182px; }
-  .qrcard__cap { font-size: 9.5px; }
-  .qrcard__meta { font-size: 8px; letter-spacing: 0.14em; }
 
   .grid { grid-template-columns: 1.12fr 0.88fr; gap: 14px; margin-top: 18px; }
   .panel--wide { grid-column: 1 / -1; }
@@ -1336,6 +1308,66 @@ a { color: inherit; }
   .ident { gap: 20px; }
 
   .panel { padding: 22px 22px; }
+}
+
+/* 1024 起才够宽：身份居左，联系卡 2×2 占据右上方，数据条通栏收尾 */
+@media (min-width: 1024px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 480px);
+    grid-template-areas:
+      "main contacts"
+      "stats stats";
+    column-gap: 26px;
+    row-gap: 26px;
+    align-items: start;
+  }
+
+  /* 联系卡：分隔线改到左侧，卡片撑满列高与左侧底部对齐 */
+  .hero__contacts {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-top: 0;
+    padding-left: 28px;
+    border-top: 0;
+    border-left: 1px solid rgba(242, 238, 230, 0.1);
+    align-self: stretch;
+  }
+
+  .hero__contacts-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    margin-bottom: 13px;
+  }
+
+  /* 右栏四张卡 2×2：竖向拉长、横向收窄，避免方块显得臃肿 */
+  .hero__contacts .quote__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 86px;
+    align-content: stretch;
+    gap: 10px;
+  }
+
+  .hero__contacts .qcard {
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: 11px;
+  }
+
+  .hero__contacts .qcard__label { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; line-height: 1.2; color: #1b0f08; }
+  .hero__contacts .qcard__value { font-size: 14.5px; line-height: 1.3; }
+  .hero__contacts .qcard__btns { gap: 5px; margin-top: 2px; }
+  .hero__contacts .qcard__btns .mini { font-size: 9.5px; padding: 2px 6px; line-height: 1.4; }
+
+  /* 名字按列宽收缩，避免中英文在右栏挤压后折行 */
+  .ident__name { font-size: clamp(38px, 4.8vw, 68px); white-space: nowrap; }
+  .ident__company { font-size: 11px; }
+
+  /* 右栏卡片更多时（含通栏店铺卡）身份块垂直居中，避免左下方空一大块 */
+  .card__main { align-self: center; }
+
+  .stats-row { grid-area: stats; }
 }
 
 @media (min-width: 1100px) {

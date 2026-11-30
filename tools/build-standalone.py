@@ -210,6 +210,7 @@ SCRIPT = """
 
       try { localStorage.setItem(LANG_KEY, code); } catch (e) { /* 忽略 */ }
       closeMenu(focusButton);
+      fitName();
     }
 
     btn.addEventListener('click', function () {
@@ -247,6 +248,34 @@ SCRIPT = """
     setLang(initial, { focus: false });
   }
 
+  /* 姓名按可用宽度自动缩放：任何语言都保持一行 */
+  function fitName() {
+    var name = document.getElementById('personName');
+    if (!name) return;
+
+    name.style.fontSize = '';
+    name.style.whiteSpace = 'nowrap';
+
+    var base = parseFloat(window.getComputedStyle(name).fontSize) || 40;
+    var avail = name.clientWidth || (name.parentElement && name.parentElement.clientWidth) || 0;
+    if (!avail) return;
+
+    var natural = name.scrollWidth;
+    if (natural <= avail + 1) return;
+
+    var size = Math.floor(base * avail / natural);
+    if (size < 22) {
+      name.style.whiteSpace = 'normal';
+      name.style.fontSize = '22px';
+      return;
+    }
+    name.style.fontSize = size + 'px';
+  }
+
+  window.fitCardName = fitName;
+  window.addEventListener('resize', function () { window.setTimeout(fitName, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitName).catch(function () {});
+
   /* 统一委托：联系方式行、报价卡 Copy、Save contact card、复制名片信息 */
   document.addEventListener('click', function (event) {
     var target = event.target;
@@ -283,11 +312,12 @@ def main():
     # 1) 字体：标题字体（Barlow Condensed）内联，保证版式不走样；
     #    正文字体 Inter 丢掉，改用系统无衬线，省 ~40KB
     css = inline_fonts(css)
-    css += (
-        '\n/* 单文件版：二维码用预渲染 PNG 代替 canvas */\n'
-        '#qrImg{display:block;width:100%;max-width:218px;height:auto;image-rendering:pixelated}\n'
-        '@media (min-width:880px){#qrImg{max-width:182px}}\n'
-    )
+    if snap.get('vcardPng'):
+        css += (
+            '\n/* 单文件版：二维码用预渲染 PNG 代替 canvas */\n'
+            '#qrImg{display:block;width:100%;max-width:218px;height:auto;image-rendering:pixelated}\n'
+            '@media (min-width:880px){#qrImg{max-width:182px}}\n'
+        )
 
     # 2) 外链资源与脚本改为内联
     html = re.sub(r'\s*<link rel="manifest"[^>]*>', '', html)
@@ -304,20 +334,25 @@ def main():
 
     # 3) 二维码：canvas 换成预渲染 PNG（无 JS 也能看见）
     canvas_tag = re.search(r'<canvas[^>]*id="qrCanvas"[^>]*>\s*</canvas>', html)
-    if not canvas_tag:
-        raise SystemExit('snapshot 里找不到 #qrCanvas')
-    qr_w, qr_h = png_size(snap['vcardPng'])
-    img_tag = ('<img id="qrImg" src="' + snap['vcardPng'] +
-               '" width="%d" height="%d" alt="联系人二维码" decoding="async">' % (qr_w, qr_h))
-    html = html.replace(canvas_tag.group(0), img_tag)
+    if canvas_tag and snap.get('vcardPng'):
+        qr_w, qr_h = png_size(snap['vcardPng'])
+        img_tag = ('<img id="qrImg" src="' + snap['vcardPng'] +
+                   '" width="%d" height="%d" alt="联系人二维码" decoding="async">' % (qr_w, qr_h))
+        html = html.replace(canvas_tag.group(0), img_tag)
 
     # 4) 头像与品牌标记转 base64
     html = re.sub(r'(<img id="avatar"[^>]*src=")[^"]*(")',
                   lambda m: m.group(1) + avatar_data_uri() + m.group(2), html)
 
-    logo_svg = read(os.path.join(ROOT, 'assets', 'logo-mark.svg'))
-    logo_uri = 'data:image/svg+xml;base64,' + base64.b64encode(logo_svg.encode('utf-8')).decode('ascii')
-    html = html.replace('src="assets/logo-mark.svg"', 'src="' + logo_uri + '"')
+    # 品牌标：新 logo 是 PNG，旧版是 SVG，两种都兼容
+    for name in ('brand-mark.png', 'logo-mark.svg'):
+        path = os.path.join(ROOT, 'assets', name)
+        if not os.path.exists(path):
+            continue
+        mime = 'image/svg+xml' if name.endswith('.svg') else 'image/png'
+        with open(path, 'rb') as fh:
+            uri = 'data:%s;base64,%s' % (mime, base64.b64encode(fh.read()).decode('ascii'))
+        html = html.replace('src="assets/' + name + '"', 'src="' + uri + '"')
     html = html.replace('data-sw="ready"', 'data-sw="standalone"')
 
     # 4c) 单文件版是发给客户的成品，去掉「填写联系方式」管理面板

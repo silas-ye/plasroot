@@ -81,7 +81,8 @@
       }
     }
 
-    /* 数据条右侧常驻「复制名片信息」：复制 WhatsApp / WeChat / Email / Phone */
+
+    /* 数据条右侧「复制名片信息」：一次复制 WhatsApp / WeChat / Email / Phone */
     var actions = $('#statsAction');
     if (actions && !$('#copyCardBtn')) {
       var btn = el('button', 'btn');
@@ -262,20 +263,20 @@
 
     var cards = [
       {
-        label: 'WHATSAPP', icon: 'wa', action: 'Chat',
+        label: 'WHATSAPP', icon: 'wa', action: 'Chat', canCopy: true,
         value: wa.number ? wa.display : '',
         href: wa.number ? 'https://wa.me/' + wa.number : '',
         copy: wa.number ? '+' + wa.number : '',
       },
-      { label: 'WECHAT', icon: 'chat', value: c.wechat || '', action: '', copy: c.wechat || '' },
+      { label: 'WECHAT', icon: 'chat', value: c.wechat || '', action: '', copy: c.wechat || '', canCopy: true },
       {
-        label: 'EMAIL', icon: 'mail', action: 'Write',
+        label: 'EMAIL', icon: 'mail', action: 'Write', canCopy: true,
         value: c.email || '',
         href: c.email ? 'mailto:' + c.email : '',
         copy: c.email || '',
       },
       {
-        label: 'PHONE / CALL', icon: 'phone', action: 'Call',
+        label: 'PHONE / CALL', icon: 'phone', action: 'Call', canCopy: true,
         value: tel.display || '',
         href: tel.e164 ? 'tel:' + tel.e164 : '',
         copy: tel.e164 || '',
@@ -293,9 +294,28 @@
 
       var head = el('div', 'qcard__head');
       head.appendChild(el('span', 'qcard__label', item.label));
-      var iconBox = el('span', 'qcard__icon');
-      iconBox.appendChild(icon('i-' + item.icon));
-      head.appendChild(iconBox);
+
+      if (item.canCopy) {
+        /* 右上角一键复制：有值可点，待补充时置灰不可点 */
+        var copyIcon = el('button', 'qcard__copy');
+        copyIcon.type = 'button';
+        copyIcon.disabled = todo;
+        copyIcon.title = todo ? '待补充，暂无可复制内容' : '复制 ' + item.label;
+        copyIcon.setAttribute('aria-label', copyIcon.title);
+        copyIcon.appendChild(icon('i-copy'));
+        if (!todo) {
+          copyIcon.dataset.copy = item.copy;
+          copyIcon.addEventListener('click', function (event) {
+            event.stopPropagation();
+            copyText(item.copy).then(function () { toast('已复制：' + item.copy); });
+          });
+        }
+        head.appendChild(copyIcon);
+      } else {
+        var iconBox = el('span', 'qcard__icon');
+        iconBox.appendChild(icon('i-' + item.icon));
+        head.appendChild(iconBox);
+      }
       card.appendChild(head);
 
       card.appendChild(el('p', 'qcard__value', todo ? '待补充' : item.value));
@@ -311,16 +331,6 @@
             link.rel = 'noopener';
           }
           btns.appendChild(link);
-        }
-
-        if (item.copy) {
-          var copyBtn = el('button', 'mini', item.action ? 'Copy' : 'Copy ID');
-          copyBtn.type = 'button';
-          copyBtn.dataset.copy = item.copy;   // 单文件版的通用脚本靠这个属性工作
-          copyBtn.addEventListener('click', function () {
-            copyText(item.copy).then(function () { toast('已复制：' + item.copy); });
-          });
-          btns.appendChild(copyBtn);
         }
 
         if (item.wide) {
@@ -709,6 +719,7 @@
 
       try { window.localStorage.setItem(LANG_KEY, code); } catch (e) { /* 忽略 */ }
       closeMenu(focusButton);
+      fitName();
     }
 
     btn.addEventListener('click', function () {
@@ -744,6 +755,42 @@
     });
 
     setLang(initial, { focus: false });
+  }
+
+  /* 姓名按可用宽度自动缩放：任何语言都保持一行，不折行也不溢出 */
+  function fitName() {
+    var name = document.getElementById('personName');
+    if (!name) return;
+
+    name.style.fontSize = '';
+    name.style.whiteSpace = 'nowrap';
+
+    var base = parseFloat(window.getComputedStyle(name).fontSize) || 40;
+    var avail = name.clientWidth || (name.parentElement && name.parentElement.clientWidth) || 0;
+    if (!avail) return;
+
+    var natural = name.scrollWidth;
+    if (natural <= avail + 1) return;   // 放得下就不动
+
+    var size = Math.floor(base * avail / natural);
+    if (size < 22) {
+      name.style.whiteSpace = 'normal';   // 极窄屏宁可折行也别缩成针尖
+      name.style.fontSize = '22px';
+      return;
+    }
+    name.style.fontSize = size + 'px';
+  }
+
+  window.fitCardName = fitName;
+
+  var fitTimer = 0;
+  window.addEventListener('resize', function () {
+    window.clearTimeout(fitTimer);
+    fitTimer = window.setTimeout(fitName, 120);
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitName).catch(function () { /* 忽略 */ });
   }
 
   if (document.readyState === 'loading') {
