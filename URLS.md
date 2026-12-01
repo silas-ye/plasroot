@@ -9,6 +9,7 @@
 | `dzp-charlotte` | Charlotte | https://silas-ye.github.io/plasroot/dzp-charlotte/ |
 | `dzp-rita` | Rita | https://silas-ye.github.io/plasroot/dzp-rita/ |
 | `dzp-jackson` | Jackson | https://silas-ye.github.io/plasroot/dzp-jackson/ |
+| `dzp-crystal` | Crystal | https://silas-ye.github.io/plasroot/dzp-crystal/ |
 
 ## 规则
 
