@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(os.path.dirname(ROOT), 'dist')
 
 SKIP_DIRS = {'tools', 'node_modules', '.git', '__pycache__'}
-SKIP_FILES = {'cards.json', 'README.md', 'netlify.toml', 'vercel.json', 'URLS.md'}
+SKIP_FILES = {'cards.json', 'cards.example.json', 'README.md', 'netlify.toml', 'vercel.json', 'URLS.md'}
 
 # 目录名会被占用，不能拿来当 slug
 RESERVED = {'assets', 'css', 'js', 'tools', 'dist', 'cards', 'qr', 'index', 'api'}
