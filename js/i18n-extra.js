@@ -43,9 +43,9 @@
       ru: 'Досье', ar: 'ملف الشركة', ja: '会社概要', hi: 'कंपनी प्रोफ़ाइल'
     },
     {
-      en: 'Contact', zh: '联系方式',
-      es: 'Contacto', fr: 'Contact', de: 'Kontakt', pt: 'Contato',
-      ru: 'Контакты', ar: 'التواصل', ja: 'お問い合わせ', hi: 'संपर्क'
+      en: 'Product Info', zh: '产品信息',
+      es: 'Productos', fr: 'Produits', de: 'Produkte', pt: 'Produtos',
+      ru: 'Продукция', ar: 'معلومات المنتج', ja: '製品情報', hi: 'उत्पाद जानकारी'
     },
     {
       en: 'Capability', zh: '供应能力',
