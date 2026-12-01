@@ -5,6 +5,7 @@
 | 目录 | 姓名 | 网址 |
 | --- | --- | --- |
 | `(根)` | Sales Team | https://silas-ye.github.io/plasroot/ |
+| `stannie` | Stannie | https://silas-ye.github.io/plasroot/stannie/ |
 
 ## 规则
 
