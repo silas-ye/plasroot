@@ -453,15 +453,7 @@ a { color: inherit; }
 }
 
 /* 操作按钮 */
-.card__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 22px;
-}
 
-/* 保存到通讯录已移除；电话/WhatsApp 都没填时整块不占位 */
-.card__actions:not(:has(.btn:not([hidden]))) { display: none; }
 
 .btn {
   display: inline-flex;
