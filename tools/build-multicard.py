@@ -70,6 +70,9 @@ def copy_template(target, other_slugs):
         if entry.startswith('.'):
             continue
         src = os.path.join(ROOT, entry)
+        # os.makedirs 已经把目标目录建出来了，别把自己拷进自己
+        if os.path.abspath(src) == os.path.abspath(target):
+            continue
         dst = os.path.join(target, entry)
         if os.path.isdir(src):
             shutil.copytree(src, dst)
