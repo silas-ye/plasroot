@@ -171,14 +171,6 @@
       body.appendChild(value);
       li.appendChild(body);
 
-      if (item.copy) {
-        var btn = el('button', 'row__copy');
-        btn.type = 'button';
-        btn.dataset.copy = item.copy;
-        btn.setAttribute('aria-label', '复制 ' + item.label);
-        btn.appendChild(icon('i-copy'));
-        li.appendChild(btn);
-      }
 
       list.appendChild(li);
     });

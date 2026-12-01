@@ -1,6 +1,6 @@
 window.CARD = {
   "meta": {
-    "version": "1.9.1",
+    "version": "1.9.2",
     "updatedAt": "2026-12-01",
     "themeColor": "#0E0D0B"
   },
@@ -36,26 +36,22 @@ window.CARD = {
     {
       "icon": "globe",
       "label": "主营 / Main Lines",
-      "value": "PP · PE · ABS · PVC · PET · PC · POM · EVA · SBS · POE",
-      "copy": "PP · PE · ABS · PVC · PET · PC · POM · EVA · SBS · POE"
+      "value": "PP · PE · ABS · PVC · PET · PC · POM · EVA · SBS · POE"
     },
     {
       "icon": "box",
       "label": "包装 / Packing",
-      "value": "吨袋 · PP 集装袋",
-      "copy": "Jumbo bag · PP FIBC"
+      "value": "吨袋 · PP 集装袋"
     },
     {
       "icon": "check",
       "label": "定制 / Customization",
-      "value": "定制化合物 · OEM / ODM",
-      "copy": "Custom compound · OEM / ODM"
+      "value": "定制化合物 · OEM / ODM"
     },
     {
       "icon": "truck",
       "label": "交付 / Delivery",
-      "value": "T/T · L/C · Escrow · FOB / CIF / EXW",
-      "copy": "T/T · L/C · Escrow · FOB / CIF / EXW"
+      "value": "T/T · L/C · Escrow · FOB / CIF / EXW"
     }
   ],
   "stats": [
@@ -74,10 +70,6 @@ window.CARD = {
   ],
   "facts": [
     {
-      "k": "主营",
-      "v": "PP · PE · ABS · PVC · PET · PC · POM · EVA · SBS · POE"
-    },
-    {
       "k": "基地",
       "v": "Luoyang 30,000–50,000 m² plant"
     },
@@ -92,10 +84,6 @@ window.CARD = {
     {
       "k": "认证",
       "v": "ISO 9001 / 14001 / OHSAS 18001 / 22000 (Intertek)"
-    },
-    {
-      "k": "交付",
-      "v": "T/T · L/C · Escrow · FOB / CIF / EXW"
     },
     {
       "k": "经验",
