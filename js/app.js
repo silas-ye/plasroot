@@ -313,17 +313,8 @@
       card.appendChild(el('p', 'qcard__value', todo ? '待补充' : item.value));
 
       if (!todo) {
+        /* Chat / Write / Call 三个小按钮已取消，卡片内只保留右上角一键复制 */
         var btns = el('div', 'qcard__btns');
-
-        if (item.action && item.href) {
-          var link = el('a', 'mini mini--solid', item.action);
-          link.href = item.href;
-          if (/^https?:/i.test(item.href)) {
-            link.target = '_blank';
-            link.rel = 'noopener';
-          }
-          btns.appendChild(link);
-        }
 
         if (item.wide) {
           var saveBtn = el('button', 'mini', 'Save contact card');
@@ -337,7 +328,7 @@
           btns.appendChild(saveBtn);
         }
 
-        card.appendChild(btns);
+        if (btns.firstChild) card.appendChild(btns);
       }
 
       grid.appendChild(card);
