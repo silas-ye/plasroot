@@ -729,21 +729,7 @@ a { color: inherit; }
 
 /* 联系方式缺失时不再输出占位行，保持版面干净 */
 
-.row__copy {
-  display: grid;
-  place-items: center;
-  width: 31px; height: 31px;
-  border: 1px solid rgba(242, 238, 230, 0.13);
-  border-radius: 8px;
-  background: transparent;
-  color: rgba(242, 238, 230, 0.55);
-  cursor: pointer;
-  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-}
 
-.row__copy:hover { color: var(--orange); border-color: rgba(255, 90, 31, 0.45); }
-.row__copy.is-done { color: #46d18a; border-color: rgba(70, 209, 138, 0.45); background: rgba(70, 209, 138, 0.08); }
-.row__copy svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 /* 能力标签 */
 .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
