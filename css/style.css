@@ -990,9 +990,11 @@ a { color: inherit; }
 
 .qcard__value {
   margin: 0;
-  font-family: var(--display);
-  font-size: 19px;
-  letter-spacing: 0.01em;
+  /* 号码与邮箱用正文字体 + 等宽数字，避免压缩字体把数字挤在一起 */
+  font-family: var(--body);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
   color: #1b0f08;
   overflow-wrap: anywhere;
 }
@@ -1342,7 +1344,7 @@ a { color: inherit; }
   }
 
   .hero__contacts .qcard__label { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; line-height: 1.2; color: #1b0f08; }
-  .hero__contacts .qcard__value { font-size: 14.5px; line-height: 1.3; }
+  .hero__contacts .qcard__value { font-size: 15px; line-height: 1.35; letter-spacing: 0.02em; }
   .hero__contacts .qcard__btns { gap: 5px; margin-top: 2px; }
   .hero__contacts .qcard__btns .mini { font-size: 9.5px; padding: 2px 6px; line-height: 1.4; }
 
