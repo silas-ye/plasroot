@@ -131,7 +131,7 @@ a { color: inherit; }
 
 .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
 
-.brand__mark { display: block; }
+.brand__mark { display: block; height: 26px; width: auto; }
 
 .brand__name {
   font-family: var(--display);
@@ -1180,7 +1180,7 @@ a { color: inherit; }
   animation: rise 0.5s ease both;
 }
 
-.gate__mark { display: block; margin: 0 auto 12px; }
+.gate__mark { display: block; height: 34px; width: auto; margin: 0 auto 12px; }
 
 .eyebrow--gate { letter-spacing: 0.22em; }
 
