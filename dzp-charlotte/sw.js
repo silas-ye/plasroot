@@ -8,8 +8,8 @@
  * 改动页面后：把 VERSION 加一，用户端会出现「发现新版本」按钮。
  * ========================================================================= */
 
-var VERSION = 'v1.9.16';
-var BUILD = '1.9.16';
+var VERSION = 'v1.9.17';
+var BUILD = '1.9.17';
 var SLUG = 'dzp-charlotte';   // 多名片部署时由构建脚本注入（如 'wang'），保证同域下互不覆盖
 var PREFIX = 'card-' + (SLUG ? SLUG + '-' : '');
 var CACHE = PREFIX + VERSION;
@@ -18,14 +18,14 @@ var ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/style.css?v=1.9.16',
-  './js/config.js?v=1.9.16',
-  './js/i18n-extra.js?v=1.9.16',
-  './js/i18n.js?v=1.9.16',
-  './js/vcard.js?v=1.9.16',
-  './js/qr.js?v=1.9.16',
-  './js/qr-tables.js?v=1.9.16',
-  './js/app.js?v=1.9.16',
+  './css/style.css?v=1.9.17',
+  './js/config.js?v=1.9.17',
+  './js/i18n-extra.js?v=1.9.17',
+  './js/i18n.js?v=1.9.17',
+  './js/vcard.js?v=1.9.17',
+  './js/qr.js?v=1.9.17',
+  './js/qr-tables.js?v=1.9.17',
+  './js/app.js?v=1.9.17',
   './assets/avatar.png',
   './assets/brand-mark.png',
   './assets/logo-mark.svg',

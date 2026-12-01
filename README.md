@@ -252,6 +252,51 @@ git add -A && git commit -m "feat: 新增 <name> 名片" && git push
 改 `site.version` 后重新 `--publish`，全部名片统一升版本，各自缓存键一起变；只改某人的电话也照样整体升一版最省事。
 
 ---
+## 6.6 链接为什么会失效，以及怎么恢复
+
+线上的地址是 `https://silas-ye.github.io/plasroot/` 加各人子目录。它们**不依赖任何本机进程**，
+只要下面四条同时成立就一直有效：
+
+| 条件 | 现状 | 谁来保证 |
+| --- | --- | --- |
+| 仓库保持**公开** | 公开 | 不要改成 Private（免费版 Pages 不支持私有仓库） |
+| 仓库不被删除、不被归档 | 正常 | 不要删仓库；归档后 Pages 停止部署 |
+| GitHub 账号可正常登录 | 正常 | 记住账号密码 + 绑定二次验证的恢复码 |
+| 不违反 GitHub Pages 使用条款 | 合规 | 不要放盗版、欺诈、成人内容 |
+
+### 已知的三种失效场景
+
+1. **仓库转私有或删除** → Pages 立即 404
+2. **账号丢失**（忘记密码、二次验证设备丢失且无恢复码）→ 无法再部署，页面最终下线
+3. **平台层面变动**（GitHub 调整免费政策）→ 概率低，但非零
+
+### 恢复步骤（换电脑 / 换账号都适用）
+
+```bash
+git clone https://github.com/silas-ye/plasroot.git
+cd plasroot
+# 本机需要 cards.json（花名册不进仓库），从备份或 cards.example.json 恢复
+cp cards.example.json cards.json
+python tools/build-multicard.py --publish
+git add -A && git commit -m "restore" && git push
+```
+
+仓库设置里确认：Settings → Pages → Source = `main` / `/ (root)`，HTTPS 勾选。
+
+### 想要真正的“永久”
+
+GitHub Pages 的地址绑定在账号上，本质上是**长期**而非**永久**。要跨平台成立，只有一条路：
+买一个自己的域名（如 `dzp-card.com`），在仓库根放 `CNAME` 文件指向它，再把 DNS 的 CNAME 记录指到
+`silas-ye.github.io`。域名每年续费，但**地址本身由你掌握**，将来换托管（Cloudflare Pages、Vercel、自建服务器）
+都不需要改客户手里的链接。
+
+> 域名是唯一需要花钱的环节；除此之外当前方案已经是零成本、零维护、带 HTTPS 的最优解。
+
+### 本地备份
+
+每次发版都会重新打包 `offline-business-card.zip`（含全部名片目录与单文件版）。
+建议每隔一段时间把它和 `cards.json` 一起存到网盘或移动硬盘——这两样东西足以从零重建整站。
+
 ## 7. 可选：访问密码（了解它的边界）
 
 `config.lock.enabled = true` 后会先显示密码框，校验用的是 **SHA-256 哈希**（不存明文），解锁状态只存在当前标签页的 `sessionStorage`。
