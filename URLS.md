@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | `(根)` | Sales Team | https://silas-ye.github.io/plasroot/ |
 | `dzp-stannie` | Stannie | https://silas-ye.github.io/plasroot/dzp-stannie/ |
+| `dzp-charlotte` | Charlotte | https://silas-ye.github.io/plasroot/dzp-charlotte/ |
 
 ## 规则
 
