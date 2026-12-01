@@ -216,6 +216,46 @@ def write_registry(path, rows):
         fh.write('\n'.join(lines) + '\n')
 
 
+REDIRECT_HTML = """<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名片已迁移</title>
+<link rel="canonical" href="%(url)s">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="refresh" content="0; url=%(url)s">
+<style>
+  html,body{height:100%%;margin:0}
+  body{display:grid;place-items:center;background:#12100c;color:#f2eee6;
+       font:14px/1.6 -apple-system,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;text-align:center}
+  a{color:#ff5a1f}
+  p{margin:0;padding:24px}
+</style>
+</head>
+<body>
+<p>名片已迁至 <a href="%(url)s">%(url)s</a>，正在跳转…</p>
+<script>location.replace('%(url)s' + location.search + location.hash);</script>
+</body>
+</html>
+"""
+
+
+def write_redirect(out_root, alias, slug):
+    """旧地址留一个跳转页，避免客户手里的老链接 404。"""
+    alias = (alias or '').strip()
+    if not alias:
+        return
+    dest = os.path.join(out_root, alias)
+    if os.path.isdir(dest):
+        shutil.rmtree(dest)
+    os.makedirs(dest, exist_ok=True)
+    url = '../' + slug + '/'
+    with open(os.path.join(dest, 'index.html'), 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(REDIRECT_HTML % {'url': url})
+    print('%-10s  -> 跳转到 /%s/' % (alias, slug))
+
+
 def main():
     publish = '--publish' in sys.argv
 
@@ -236,6 +276,11 @@ def main():
 
     slugs = {(c.get('slug') or '').strip() for c in spec['cards']}
     sub_slugs = {s for s in slugs if s}
+    # 别名目录也不能被当作模板内容复制进新名片
+    alias_dirs = set()
+    for c in spec['cards']:
+        alias_dirs.update((a or '').strip() for a in (c.get('aliases') or []))
+    avoid_dirs = sub_slugs | alias_dirs
     out_root = ROOT if publish else DIST
 
     if not publish and os.path.isdir(DIST):
@@ -251,9 +296,11 @@ def main():
 
         # 发布模式下根名片就是仓库根，不能把模板再复制一遍到自己身上
         if not (publish and is_root):
-            copy_template(target, sub_slugs - {slug})
+            copy_template(target, avoid_dirs - {slug})
 
         render_card(target, card, defaults, site_url, version, updated, is_root)
+        for alias in card.get('aliases') or []:
+            write_redirect(out_root, alias, slug)
         rows.append((slug, card['name'], site_url))
         print('%-10s -> %s' % (slug or '(root)', site_url))
 
