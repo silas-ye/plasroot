@@ -17,6 +17,23 @@
 </head>
 <body>
 <p>名片已迁至 <a href="../dzp-stannie/">../dzp-stannie/</a>，正在跳转…</p>
-<script>location.replace('../dzp-stannie/' + location.search + location.hash);</script>
+<script>
+/* 旧地址可能留着上一版注册的 Service Worker，先注销再跳转，避免它继续吐旧页面 */
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(function (list) {
+    list.forEach(function (reg) {
+      if (reg.scope.indexOf(location.pathname) === 0) { reg.unregister(); }
+    });
+  }).catch(function () {});
+}
+if (window.caches && caches.keys) {
+  caches.keys().then(function (keys) {
+    keys.forEach(function (key) {
+      if (key.indexOf('card-stannie-') === 0) { caches.delete(key); }
+    });
+  }).catch(function () {});
+}
+location.replace('../dzp-stannie/' + location.search + location.hash);
+</script>
 </body>
 </html>
