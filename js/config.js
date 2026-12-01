@@ -1,6 +1,6 @@
 window.CARD = {
   "meta": {
-    "version": "1.8.9",
+    "version": "1.9.0",
     "updatedAt": "2026-12-01",
     "themeColor": "#0E0D0B"
   },
@@ -12,7 +12,7 @@ window.CARD = {
     "department": "International Sales",
     "location": "Luoyang, Henan, China",
     "timezone": "GMT+8",
-    "bio": "4 座工厂 + 柬埔寨基地，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。",
+    "bio": "4 座工厂，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。",
     "name": "Sales Team",
     "familyName": "Team",
     "givenName": "Sales",
@@ -79,7 +79,7 @@ window.CARD = {
     },
     {
       "k": "基地",
-      "v": "Luoyang 30,000–50,000 m² + Cambodia plant"
+      "v": "Luoyang 30,000–50,000 m² plant"
     },
     {
       "k": "团队",

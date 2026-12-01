@@ -54,7 +54,7 @@ window.I18N = {
       '团队': 'Team',
       '经验': 'Experience',
       'PP / PE / PS / ABS 颗粒 · PP 集装袋': 'PP / PE / PS / ABS granules · PP jumbo bags',
-      '洛阳 4 座工厂 + 柬埔寨海外工厂': '4 plants in Luoyang + a plant in Cambodia',
+      '洛阳 4 座工厂': '4 plants in Luoyang',
       '10 万级无尘车间（PP 集装袋）': 'Class 100k cleanroom (PP jumbo bags)',
       'Trade Assurance · IMDG 合规 · 原厂检测报告': 'Trade Assurance · IMDG compliant · Mill test reports',
       '80% 复购率 · 100% 准时交付 · 7×24h 售后': '80% repeat rate · 100% on-time · 7×24 support',
@@ -65,8 +65,8 @@ window.I18N = {
       'ISO 9001 · 14001 · OHSAS 18001 · 22000（Intertek 审核）': 'ISO 9001 · 14001 · OHSAS 18001 · 22000 (Intertek audited)',
       'PP · PE · PS · ABS 颗粒 / PP 集装袋': 'PP · PE · PS · ABS granules / PP jumbo bags',
       '≤1h 报价响应 · 交易保障': 'Quote reply ≤1h · Trade Assurance',
-      '4 座工厂 + 柬埔寨基地，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。':
-        '4 plants plus a base in Cambodia and a Class 100k cleanroom; one-stop supply of ten virgin resin grades, 1200+ items, exporting to 80+ countries.'
+      '4 座工厂，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。':
+        '4 plants and a Class 100k cleanroom; one-stop supply of ten virgin resin grades, 1200+ items, exporting to 80+ countries.'
     },
 
     /* ---------------- Español ---------------- */
@@ -100,7 +100,7 @@ window.I18N = {
       '团队': 'Equipo',
       '经验': 'Experiencia',
       'PP / PE / PS / ABS 颗粒 · PP 集装袋': 'Gránulos PP / PE / PS / ABS · big bags de PP',
-      '洛阳 4 座工厂 + 柬埔寨海外工厂': '4 plantas en Luoyang + 1 planta en Camboya',
+      '洛阳 4 座工厂': '4 plantas en Luoyang',
       '10 万级无尘车间（PP 集装袋）': 'Sala limpia clase 100k (big bags de PP)',
       'Trade Assurance · IMDG 合规 · 原厂检测报告': 'Trade Assurance · conforme a IMDG · informes de fábrica',
       '80% 复购率 · 100% 准时交付 · 7×24h 售后': '60%+ recompra · 100% puntual · soporte 7×24',
@@ -111,8 +111,8 @@ window.I18N = {
       'ISO 9001 · 14001 · OHSAS 18001 · 22000（Intertek 审核）': 'ISO 9001 · 14001 · OHSAS 18001 · 22000 (auditado por Intertek)',
       'PP · PE · PS · ABS 颗粒 / PP 集装袋': 'Gránulos PP · PE · PS · ABS / big bags de PP',
       '≤1h 报价响应 · 交易保障': 'Respuesta ≤1h · Garantía Comercial',
-      '4 座工厂 + 柬埔寨基地，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。':
-        '4 plantas más una base en Camboya y sala limpia clase 100k; suministro integral de diez grados de resina virgen, más de 1200 referencias y exportación a 80+ países.'
+      '4 座工厂，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。':
+        '4 plantas y sala limpia clase 100k; suministro integral de diez grados de resina virgen, más de 1200 referencias y exportación a 80+ países.'
     },
 
     /* ---------------- Français ---------------- */
@@ -146,7 +146,7 @@ window.I18N = {
       '团队': 'Équipe',
       '经验': 'Expérience',
       'PP / PE / PS / ABS 颗粒 · PP 集装袋': 'Granulés PP / PE / PS / ABS · big bags PP',
-      '洛阳 4 座工厂 + 柬埔寨海外工厂': '4 usines à Luoyang + 1 usine au Cambodge',
+      '洛阳 4 座工厂': '4 usines à Luoyang',
       '10 万级无尘车间（PP 集装袋）': 'Salle blanche classe 100k (big bags PP)',
       'Trade Assurance · IMDG 合规 · 原厂检测报告': 'Trade Assurance · conforme IMDG · certificats d’usine',
       '80% 复购率 · 100% 准时交付 · 7×24h 售后': '60 %+ de réachat · 100 % à l’heure · support 7j/7',
@@ -157,8 +157,8 @@ window.I18N = {
       'ISO 9001 · 14001 · OHSAS 18001 · 22000（Intertek 审核）': 'ISO 9001 · 14001 · OHSAS 18001 · 22000 (audité par Intertek)',
       'PP · PE · PS · ABS 颗粒 / PP 集装袋': 'Granulés PP · PE · PS · ABS / big bags PP',
       '≤1h 报价响应 · 交易保障': 'Réponse ≤1h · Garantie Commerciale',
-      '4 座工厂 + 柬埔寨基地，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。':
-        '4 usines plus un site au Cambodge et une salle blanche classe 100k ; fourniture complète de dix nuances de résine vierge, plus de 1200 références, export vers 80+ pays.'
+      '4 座工厂，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。':
+        '4 usines et une salle blanche classe 100k ; fourniture complète de dix nuances de résine vierge, plus de 1200 références, export vers 80+ pays.'
     },
 
     /* ---------------- Deutsch ---------------- */
@@ -192,7 +192,7 @@ window.I18N = {
       '团队': 'Team',
       '经验': 'Erfahrung',
       'PP / PE / PS / ABS 颗粒 · PP 集装袋': 'PP / PE / PS / ABS Granulat · PP Big Bags',
-      '洛阳 4 座工厂 + 柬埔寨海外工厂': '4 Werke in Luoyang + 1 Werk in Kambodscha',
+      '洛阳 4 座工厂': '4 Werke in Luoyang',
       '10 万级无尘车间（PP 集装袋）': 'Reinraum Klasse 100k (PP Big Bags)',
       'Trade Assurance · IMDG 合规 · 原厂检测报告': 'Trade Assurance · IMDG-konform · Werkszeugnisse',
       '80% 复购率 · 100% 准时交付 · 7×24h 售后': '60 %+ Wiederkauf · 100 % pünktlich · Support 7×24',
@@ -203,8 +203,8 @@ window.I18N = {
       'ISO 9001 · 14001 · OHSAS 18001 · 22000（Intertek 审核）': 'ISO 9001 · 14001 · OHSAS 18001 · 22000 (von Intertek geprüft)',
       'PP · PE · PS · ABS 颗粒 / PP 集装袋': 'PP · PE · PS · ABS Granulat / PP Big Bags',
       '≤1h 报价响应 · 交易保障': 'Antwort ≤1h · Handelsgarantie',
-      '4 座工厂 + 柬埔寨基地，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。':
-        '4 Werke plus Standort in Kambodscha und ein Reinraum der Klasse 100k; zehn Harzsorten aus einer Hand, über 1200 Artikel, Export in 80+ Länder.'
+      '4 座工厂，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。':
+        '4 Werke und ein Reinraum der Klasse 100k; zehn Harzsorten aus einer Hand, über 1200 Artikel, Export in 80+ Länder.'
     },
 
     /* ---------------- Português ---------------- */
@@ -238,7 +238,7 @@ window.I18N = {
       '团队': 'Equipe',
       '经验': 'Experiência',
       'PP / PE / PS / ABS 颗粒 · PP 集装袋': 'Grânulos PP / PE / PS / ABS · big bags de PP',
-      '洛阳 4 座工厂 + 柬埔寨海外工厂': '4 plantas em Luoyang + 1 planta no Camboja',
+      '洛阳 4 座工厂': '4 plantas em Luoyang',
       '10 万级无尘车间（PP 集装袋）': 'Sala limpa classe 100k (big bags de PP)',
       'Trade Assurance · IMDG 合规 · 原厂检测报告': 'Trade Assurance · conforme IMDG · laudos de fábrica',
       '80% 复购率 · 100% 准时交付 · 7×24h 售后': '60%+ recompra · 100% no prazo · suporte 7×24',
@@ -249,8 +249,8 @@ window.I18N = {
       'ISO 9001 · 14001 · OHSAS 18001 · 22000（Intertek 审核）': 'ISO 9001 · 14001 · OHSAS 18001 · 22000 (auditado pela Intertek)',
       'PP · PE · PS · ABS 颗粒 / PP 集装袋': 'Grânulos PP · PE · PS · ABS / big bags de PP',
       '≤1h 报价响应 · 交易保障': 'Resposta ≤1h · Garantia Comercial',
-      '4 座工厂 + 柬埔寨基地，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。':
-        '4 plantas mais uma base no Camboja e sala limpa classe 100k; fornecimento completo de dez tipos de resina virgem, mais de 1200 itens, exportação para 80+ países.'
+      '4 座工厂，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。':
+        '4 plantas e sala limpa classe 100k; fornecimento completo de dez tipos de resina virgem, mais de 1200 itens, exportação para 80+ países.'
     },
 
     /* ---------------- Русский ---------------- */
@@ -284,7 +284,7 @@ window.I18N = {
       '团队': 'Команда',
       '经验': 'Опыт',
       'PP / PE / PS / ABS 颗粒 · PP 集装袋': 'Гранулы PP / PE / PS / ABS · биг-бэги PP',
-      '洛阳 4 座工厂 + 柬埔寨海外工厂': '4 завода в Лояне + завод в Камбодже',
+      '洛阳 4 座工厂': '4 завода в Лояне',
       '10 万级无尘车间（PP 集装袋）': 'Чистая зона класса 100k (биг-бэги PP)',
       'Trade Assurance · IMDG 合规 · 原厂检测报告': 'Trade Assurance · соответствие IMDG · заводские протоколы',
       '80% 复购率 · 100% 准时交付 · 7×24h 售后': '60 %+ повторных · 100 % в срок · поддержка 24/7',
@@ -295,8 +295,8 @@ window.I18N = {
       'ISO 9001 · 14001 · OHSAS 18001 · 22000（Intertek 审核）': 'ISO 9001 · 14001 · OHSAS 18001 · 22000 (аудит Intertek)',
       'PP · PE · PS · ABS 颗粒 / PP 集装袋': 'Гранулы PP · PE · PS · ABS / биг-бэги PP',
       '≤1h 报价响应 · 交易保障': 'Ответ ≤1 ч · Гарантия сделки',
-      '4 座工厂 + 柬埔寨基地，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。':
-        '4 завода и площадка в Камбодже, чистая зона класса 100k; поставки десяти марок первичного полимера, более 1200 позиций, экспорт в 80+ стран.'
+      '4 座工厂，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。':
+        '4 завода, чистая зона класса 100k; поставки десяти марок первичного полимера, более 1200 позиций, экспорт в 80+ стран.'
     },
 
     /* ---------------- العربية ---------------- */
@@ -330,7 +330,7 @@ window.I18N = {
       '团队': 'الفريق',
       '经验': 'الخبرة',
       'PP / PE / PS / ABS 颗粒 · PP 集装袋': 'حبيبات PP / PE / PS / ABS · أكياس PP الكبيرة',
-      '洛阳 4 座工厂 + 柬埔寨海外工厂': '4 مصانع في لويانغ + مصنع في كمبوديا',
+      '洛阳 4 座工厂': '4 مصانع في لويانغ',
       '10 万级无尘车间（PP 集装袋）': 'غرفة نظيفة فئة 100k (أكياس PP)',
       'Trade Assurance · IMDG 合规 · 原厂检测报告': 'Trade Assurance · مطابق لـ IMDG · تقارير المصنع',
       '80% 复购率 · 100% 准时交付 · 7×24h 售后': 'أكثر من 60% إعادة شراء · 100% في الوقت · دعم 24/7',
@@ -341,8 +341,8 @@ window.I18N = {
       'ISO 9001 · 14001 · OHSAS 18001 · 22000（Intertek 审核）': 'ISO 9001 · 14001 · OHSAS 18001 · 22000 (بمراجعة Intertek)',
       'PP · PE · PS · ABS 颗粒 / PP 集装袋': 'حبيبات PP · PE · PS · ABS / أكياس PP',
       '≤1h 报价响应 · 交易保障': 'رد خلال ساعة · ضمان التجارة',
-      '4 座工厂 + 柬埔寨基地，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。':
-        '4 مصانع وقاعدة في كمبوديا وغرفة نظيفة فئة 100k؛ توريد متكامل لعشرة أنواع من الراتنجات الأولية، أكثر من 1200 صنف، وتصدير إلى أكثر من 80 دولة.'
+      '4 座工厂，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。':
+        '4 مصانع وغرفة نظيفة فئة 100k؛ توريد متكامل لعشرة أنواع من الراتنجات الأولية، أكثر من 1200 صنف، وتصدير إلى أكثر من 80 دولة.'
     },
 
     /* ---------------- 日本語 ---------------- */
@@ -376,7 +376,7 @@ window.I18N = {
       '团队': 'チーム',
       '经验': '経験',
       'PP / PE / PS / ABS 颗粒 · PP 集装袋': 'PP / PE / PS / ABS ペレット · PP フレコンバッグ',
-      '洛阳 4 座工厂 + 柬埔寨海外工厂': '洛陽 4 工場 + カンボジア工場',
+      '洛阳 4 座工厂': '洛陽 4 工場',
       '10 万级无尘车间（PP 集装袋）': 'クラス 10 万クリーンルーム（PP フレコン）',
       'Trade Assurance · IMDG 合规 · 原厂检测报告': 'Trade Assurance · IMDG 適合 · 工場検査証明',
       '80% 复购率 · 100% 准时交付 · 7×24h 售后': 'リピート 60%+ · 納期遵守 100% · 24 時間サポート',
@@ -387,8 +387,8 @@ window.I18N = {
       'ISO 9001 · 14001 · OHSAS 18001 · 22000（Intertek 审核）': 'ISO 9001 · 14001 · OHSAS 18001 · 22000（Intertek 審査）',
       'PP · PE · PS · ABS 颗粒 / PP 集装袋': 'PP · PE · PS · ABS ペレット / PP フレコンバッグ',
       '≤1h 报价响应 · 交易保障': '見積回答 1 時間以内 · 取引保証',
-      '4 座工厂 + 柬埔寨基地，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。':
-        '4 工場＋カンボジア拠点、クラス 10 万クリーンルーム。10 種類のバージンプラスチック原料を一括供給し、1200 品目以上を常備、80 か国以上へ輸出。'
+      '4 座工厂，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。':
+        '4 工場、クラス 10 万クリーンルーム。10 種類のバージンプラスチック原料を一括供給し、1200 品目以上を常備、80 か国以上へ輸出。'
     },
 
     /* ---------------- हिन्दी ---------------- */
@@ -422,7 +422,7 @@ window.I18N = {
       '团队': 'टीम',
       '经验': 'अनुभव',
       'PP / PE / PS / ABS 颗粒 · PP 集装袋': 'PP / PE / PS / ABS ग्रैन्यूल · PP जंबो बैग',
-      '洛阳 4 座工厂 + 柬埔寨海外工厂': 'लुओयांग में 4 प्लांट + कंबोडिया में एक प्लांट',
+      '洛阳 4 座工厂': 'लुओयांग में 4 प्लांट',
       '10 万级无尘车间（PP 集装袋）': 'क्लास 100k क्लीनरूम (PP जंबो बैग)',
       'Trade Assurance · IMDG 合规 · 原厂检测报告': 'Trade Assurance · IMDG अनुरूप · मिल टेस्ट रिपोर्ट',
       '80% 复购率 · 100% 准时交付 · 7×24h 售后': '60%+ दोबारा खरीद · 100% समय पर · 7×24 सहायता',
@@ -433,8 +433,8 @@ window.I18N = {
       'ISO 9001 · 14001 · OHSAS 18001 · 22000（Intertek 审核）': 'ISO 9001 · 14001 · OHSAS 18001 · 22000 (Intertek ऑडिट)',
       'PP · PE · PS · ABS 颗粒 / PP 集装袋': 'PP · PE · PS · ABS ग्रैन्यूल / PP जंबो बैग',
       '≤1h 报价响应 · 交易保障': 'कोटेशन उत्तर ≤1 घंटे · ट्रेड गारंटी',
-      '4 座工厂 + 柬埔寨基地，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。':
-        '4 प्लांट और कंबोडिया में एक बेस, क्लास 100k क्लीनरूम; दस प्रकार के वर्जिन रेज़िन की वन-स्टॉप आपूर्ति, 1200+ उत्पाद, 80+ देशों में निर्यात।'
+      '4 座工厂，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。':
+        '4 प्लांट, क्लास 100k क्लीनरूम; दस प्रकार के वर्जिन रेज़िन की वन-स्टॉप आपूर्ति, 1200+ उत्पाद, 80+ देशों में निर्यात।'
     }
   }
 };
