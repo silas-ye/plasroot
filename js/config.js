@@ -1,7 +1,7 @@
 window.CARD = {
   "meta": {
-    "version": "1.8.6",
-    "updatedAt": "2026-11-30",
+    "version": "1.8.7",
+    "updatedAt": "2026-12-01",
     "themeColor": "#0E0D0B"
   },
   "person": {
@@ -119,6 +119,7 @@ window.CARD = {
     "EVA",
     "SBS",
     "POE",
+    "Jumbo Bag",
     "Custom Compound"
   ],
   "quote": {
