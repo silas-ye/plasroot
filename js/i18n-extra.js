@@ -191,6 +191,18 @@
       ar: 'أكياس جامبو',
       ja: 'フレコン',
       hi: 'जंबो बैग'
+    },
+    {
+      en: 'Custom Compound',
+      zh: '定制化合物',
+      es: 'Compuesto a medida',
+      fr: 'Compound sur mesure',
+      de: 'Individuelle Compounds',
+      pt: 'Composto sob medida',
+      ru: 'Индивидуальные компаунды',
+      ar: 'مركبات مخصصة',
+      ja: 'カスタムコンパウンド',
+      hi: 'कस्टम कंपाउंड'
     }
   ];
 
