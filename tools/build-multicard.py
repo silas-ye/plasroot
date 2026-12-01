@@ -235,7 +235,24 @@ REDIRECT_HTML = """<!doctype html>
 </head>
 <body>
 <p>名片已迁至 <a href="%(url)s">%(url)s</a>，正在跳转…</p>
-<script>location.replace('%(url)s' + location.search + location.hash);</script>
+<script>
+/* 旧地址可能留着上一版注册的 Service Worker，先注销再跳转，避免它继续吐旧页面 */
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(function (list) {
+    list.forEach(function (reg) {
+      if (reg.scope.indexOf(location.pathname) === 0) { reg.unregister(); }
+    });
+  }).catch(function () {});
+}
+if (window.caches && caches.keys) {
+  caches.keys().then(function (keys) {
+    keys.forEach(function (key) {
+      if (key.indexOf('card-%(alias)s-') === 0) { caches.delete(key); }
+    });
+  }).catch(function () {});
+}
+location.replace('%(url)s' + location.search + location.hash);
+</script>
 </body>
 </html>
 """
@@ -252,7 +269,7 @@ def write_redirect(out_root, alias, slug):
     os.makedirs(dest, exist_ok=True)
     url = '../' + slug + '/'
     with open(os.path.join(dest, 'index.html'), 'w', encoding='utf-8', newline='\n') as fh:
-        fh.write(REDIRECT_HTML % {'url': url})
+        fh.write(REDIRECT_HTML % {'url': url, 'alias': alias})
     print('%-10s  -> 跳转到 /%s/' % (alias, slug))
 
 
