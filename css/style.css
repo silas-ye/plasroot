@@ -1343,7 +1343,7 @@ a { color: inherit; }
     border-radius: 11px;
   }
 
-  .hero__contacts .qcard__label { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; line-height: 1.2; color: #1b0f08; }
+  .hero__contacts .qcard__label { font-size: 13px; font-weight: 800; letter-spacing: 0.05em; line-height: 1.2; color: #1b0f08; }
   .hero__contacts .qcard__value { font-size: 15px; line-height: 1.35; letter-spacing: 0.02em; }
   .hero__contacts .qcard__btns { gap: 5px; margin-top: 2px; }
   .hero__contacts .qcard__btns .mini { font-size: 9.5px; padding: 2px 6px; line-height: 1.4; }
