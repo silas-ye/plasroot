@@ -598,6 +598,7 @@
     initRefresh();
     registerSW();
     initLang();
+    fitCardValues();   // 联系方式数值按宽度自适应，长邮箱也能单行
 
     window.addEventListener('online', paintNet);
     window.addEventListener('offline', paintNet);
@@ -766,14 +767,44 @@
 
   window.fitCardName = fitName;
 
+  /* 联系方式数值：长邮箱/长号码按宽度缩字号，保证在卡片里单行显示 */
+  function fitCardValues() {
+    var nodes = document.querySelectorAll('.qcard__value');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      el.style.fontSize = '';
+      el.style.whiteSpace = 'nowrap';
+
+      var base = parseFloat(window.getComputedStyle(el).fontSize) || 15;
+      var avail = el.clientWidth;
+      if (!avail) continue;
+
+      var natural = el.scrollWidth;
+      if (natural <= avail + 1) continue;
+
+      var size = Math.floor((base * avail / natural) * 10) / 10;
+      if (size < 11) {                     // 实在放不下才允许折行
+        el.style.whiteSpace = '';
+        el.style.fontSize = '11px';
+        continue;
+      }
+      el.style.fontSize = size + 'px';
+    }
+  }
+
+  window.fitCardValues = fitCardValues;
+
   var fitTimer = 0;
   window.addEventListener('resize', function () {
     window.clearTimeout(fitTimer);
-    fitTimer = window.setTimeout(fitName, 120);
+    fitTimer = window.setTimeout(function () {
+      fitName();
+      fitCardValues();
+    }, 120);
   });
 
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(fitName).catch(function () { /* 忽略 */ });
+    document.fonts.ready.then(function () { fitName(); fitCardValues(); }).catch(function () { /* 忽略 */ });
   }
 
   if (document.readyState === 'loading') {
