@@ -1,6 +1,6 @@
 window.CARD = {
   "meta": {
-    "version": "1.9.8",
+    "version": "1.9.9",
     "updatedAt": "2026-12-01",
     "themeColor": "#0E0D0B"
   },
@@ -8,7 +8,7 @@ window.CARD = {
     "title": "International Sales · Plastic Raw Materials",
     "role": "PP · PE · PS · ABS · PP Jumbo Bag",
     "company": "DAZI (LUOYANG) IMPORT AND EXPORT CO., LTD.",
-    "companyShort": "dzp",
+    "companyShort": "DAZI",
     "department": "International Sales",
     "location": "Luoyang, Henan, China",
     "timezone": "GMT+8",
