@@ -97,7 +97,7 @@ def build_config(card, defaults, site_url, version, updated):
     whatsapp = (card.get('whatsapp') or phone).strip()
 
     config = {
-        'meta': {'version': version, 'updatedAt': updated, 'themeColor': '#0E0D0B'},
+        'meta': {'version': version, 'updatedAt': updated, 'themeColor': '#0A0A0C'},
         'person': person,
         'contact': {
             'phone': {'display': phone, 'e164': ('+' + digits(phone)) if phone else '', 'type': 'CELL'},
