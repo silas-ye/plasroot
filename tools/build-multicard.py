@@ -136,6 +136,9 @@ def sync_version(target, version):
     with open(path, encoding='utf-8') as fh:
         html = fh.read()
     html = re.sub(r'\?v=[\d.]+', '?v=' + version, html)
+    # 页脚版本号静态写入，避免脚本未跑完时显示占位的 1.0.0
+    html = re.sub(r'(<span id="verText">)(.*?)(</span>)',
+                  lambda m: m.group(1) + version + m.group(3), html, count=1)
     with open(path, 'w', encoding='utf-8', newline='\n') as fh:
         fh.write(html)
 
@@ -324,6 +327,7 @@ def main():
             copy_template(target, avoid_dirs - {slug})
 
         bake_identity(target, card, defaults, is_root)
+        bake_panels(target, card, defaults)
         bake_identity_css(target)
         render_card(target, card, defaults, site_url, version, updated, is_root, site_path)
         for alias in card.get('aliases') or []:
@@ -384,6 +388,92 @@ def bake_identity(target, card, defaults, is_root):
     if '<!--bake:start-->' not in html:
         html = html.replace('<div class="quote__cards" id="quoteCards"></div>',
                             '<div class="quote__cards" id="quoteCards">' + cards_html + '</div>', 1)
+
+    open(path, 'w', encoding='utf-8', newline='\n').write(html)
+
+
+
+def bake_panels(target, card, defaults):
+    """把数据条 / 公司档案 / 产品信息 / 供应能力 / 报价按钮直接写进静态 HTML。
+
+    这些区块原本全靠 app.js 构建，慢网或首次访问（SW 未缓存）时会先看到一排空面板，
+    再"跳"出内容，观感就是卡顿 + 内容不完整。烘焙后首屏即完整，JS 只负责按语言重绘。
+    """
+    path = os.path.join(target, 'index.html')
+    if not os.path.exists(path):
+        return
+    html = open(path, encoding='utf-8').read()
+
+    def esc(v):
+        return (str(v).replace('&', '&amp;').replace('<', '&lt;')
+                .replace('>', '&gt;').replace('"', '&quot;'))
+
+    def icon(name):
+        return ('<svg class="icon" aria-hidden="true"><use href="#i-%s" '
+                'xlink:href="#i-%s"></use></svg>' % (name, name))
+
+    def fill(anchor, inner):
+        nonlocal html
+        pattern = r'(<(ul|div|p|dl)[^>]*id="%s"[^>]*>)(.*?)(</\2>)' % anchor
+        new_html, n = re.subn(pattern, lambda m: m.group(1) + inner + m.group(4),
+                              html, count=1, flags=re.S)
+        if n:
+            html = new_html
+        else:
+            print('  ! 未找到烘焙锚点 #%s' % anchor)
+
+    # 数据条：成立年份 / 出口国家 / 品类
+    fill('stats', ''.join(
+        '<li><b>%s</b><span>%s</span></li>' % (esc(i['value']), esc(i['label']))
+        for i in defaults['stats']))
+
+    # 数据条右侧「复制名片信息」
+    fill('statsAction',
+         '<button class="btn" type="button" id="copyCardBtn" data-copy-card="1">%s复制名片信息</button>'
+         % icon('copy'))
+
+    # 公司档案
+    fill('bio', esc(defaults['person'].get('bio', '')))
+    fill('facts', ''.join('<dt>%s</dt><dd>%s</dd>' % (esc(i['k']), esc(i['v']))
+                          for i in defaults['facts']))
+    fill('badges', ''.join('<span>%s</span>' % esc(b) for b in defaults['badges']))
+
+    # 产品信息（空值行与脚本一致：不渲染）
+    rows = []
+    for item in defaults['contactItems']:
+        value = (item.get('value') or '').strip()
+        if not value:
+            continue
+        if item.get('href'):
+            body = '<a class="row__value" href="%s">%s</a>' % (esc(item['href']), esc(value))
+        else:
+            body = '<span class="row__value">%s</span>' % esc(value)
+        rows.append('<li class="row"><span class="row__icon">%s</span>'
+                    '<div><div class="row__label">%s</div>%s</div></li>'
+                    % (icon(item['icon']), esc(item['label']), body))
+    fill('contactRows', ''.join(rows))
+
+    # 供应能力
+    fill('chips', ''.join('<li>%s</li>' % esc(c) for c in defaults['capabilities']))
+
+    # 报价区按钮：有什么数据出什么按钮，与脚本逻辑一致
+    phone = (card.get('phone') or '').strip()
+    whatsapp = (card.get('whatsapp') or phone).strip()
+    wa_number = digits(whatsapp) if whatsapp else ''
+    email = (card.get('email') or '').strip()
+    website = (card.get('website') or '').strip()
+
+    cta = []
+    if wa_number:
+        cta.append('<a class="btn btn--paper" href="https://wa.me/%s" target="_blank" '
+                   'rel="noopener">%sWhatsApp me</a>' % (wa_number, icon('wa')))
+    if email:
+        cta.append('<a class="btn btn--paper" href="mailto:%s">%sEmail</a>'
+                   % (esc(email), icon('mail')))
+    if website:
+        cta.append('<a class="btn btn--paper" href="%s" target="_blank" rel="noopener">%sOnline showroom</a>'
+                   % (esc(website), icon('globe')))
+    fill('quoteCta', ''.join(cta))
 
     open(path, 'w', encoding='utf-8', newline='\n').write(html)
 

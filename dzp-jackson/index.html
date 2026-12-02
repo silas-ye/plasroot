@@ -13,17 +13,17 @@
 <meta property="og:description" content="PP / PE / PS / ABS 颗粒 · PP 集装袋 · 1200+ 品类 · 出口 80+ 国家 · 离线可查看的电子名片">
 
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/icons/favicon.svg?v=1.9.24" type="image/svg+xml">
-  <link rel="icon" href="assets/icons/favicon-32.png?v=1.9.24" sizes="32x32" type="image/png">
-  <link rel="icon" href="assets/icons/favicon-16.png?v=1.9.24" sizes="16x16" type="image/png">
-<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=1.9.24">
+<link rel="icon" href="assets/icons/favicon.svg?v=1.9.25" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png?v=1.9.25" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/icons/favicon-16.png?v=1.9.25" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=1.9.25">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PLASROOT 名片">
 <link rel="preload" href="assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-var-400-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=1.9.24">
+<link rel="stylesheet" href="css/style.css?v=1.9.25">
 </head>
 <body>
 
@@ -117,8 +117,8 @@
 
     <!-- 成立时间 / 产能等背景数据，移到联系卡之后 -->
     <div class="stats-row">
-      <ul class="stats" id="stats"></ul>
-      <div class="stats-row__action" id="statsAction"></div>
+      <ul class="stats" id="stats"><li><b>2014</b><span>成立年份</span></li><li><b>80+</b><span>出口国家</span></li><li><b>1200+</b><span>塑料品类</span></li></ul>
+      <div class="stats-row__action" id="statsAction"><button class="btn" type="button" id="copyCardBtn" data-copy-card="1"><svg class="icon" aria-hidden="true"><use href="#i-copy" xlink:href="#i-copy"></use></svg>复制名片信息</button></div>
     </div>
 
   </section>
@@ -135,20 +135,20 @@
   <div class="grid">
     <section class="panel" aria-labelledby="dossierTitle">
       <header class="panel__head"><h2 id="dossierTitle">Dossier</h2><span class="panel__no">01</span></header>
-      <p class="panel__lead" id="bio"></p>
-      <dl class="facts" id="facts"></dl>
-      <div class="badges" id="badges"></div>
+      <p class="panel__lead" id="bio">4 座工厂，10 万级无尘车间；PP / PE / ABS / PVC / PET 等十类原生树脂一站式供应，常备 1200+ 品类，出口 80+ 国家。</p>
+      <dl class="facts" id="facts"><dt>基地</dt><dd>Luoyang 30,000–50,000 m² plant</dd><dt>团队</dt><dd>301–500 staff · in-house R&amp;D · 5–10 QA/QC</dd><dt>车间</dt><dd>Class 100k cleanroom (PP jumbo bags)</dd><dt>认证</dt><dd>ISO 9001 / 14001 / OHSAS 18001 / 22000 (Intertek)</dd><dt>经验</dt><dd>Since 2014 · 10+ years polymer export</dd></dl>
+      <div class="badges" id="badges"><span>INTERTEK VERIFIED</span><span>ISO 9001 · 14001</span><span>IMDG COMPLIANT</span><span>TRADE ASSURANCE</span></div>
     </section>
 
     <section class="panel" aria-labelledby="contactTitle">
       <header class="panel__head"><h2 id="contactTitle">Product Info</h2><span class="panel__no">02</span></header>
-      <ul class="rows" id="contactRows"></ul>
+      <ul class="rows" id="contactRows"><li class="row"><span class="row__icon"><svg class="icon" aria-hidden="true"><use href="#i-globe" xlink:href="#i-globe"></use></svg></span><div><div class="row__label">主营 / Main Lines</div><span class="row__value">PP · PE · ABS · PVC · PET · PC · POM · EVA · SBS · POE</span></div></li><li class="row"><span class="row__icon"><svg class="icon" aria-hidden="true"><use href="#i-box" xlink:href="#i-box"></use></svg></span><div><div class="row__label">包装 / Packing</div><span class="row__value">吨袋 · PP 集装袋</span></div></li><li class="row"><span class="row__icon"><svg class="icon" aria-hidden="true"><use href="#i-check" xlink:href="#i-check"></use></svg></span><div><div class="row__label">定制 / Customization</div><span class="row__value">定制化合物 · OEM / ODM</span></div></li><li class="row"><span class="row__icon"><svg class="icon" aria-hidden="true"><use href="#i-truck" xlink:href="#i-truck"></use></svg></span><div><div class="row__label">交付 / Delivery</div><span class="row__value">T/T · L/C · Escrow · FOB / CIF / EXW</span></div></li></ul>
 
     </section>
 
     <section class="panel panel--wide" aria-labelledby="capTitle">
       <header class="panel__head"><h2 id="capTitle">Capability</h2><span class="panel__no">03</span></header>
-      <ul class="chips" id="chips"></ul>
+      <ul class="chips" id="chips"><li>PP</li><li>PE</li><li>ABS</li><li>PVC</li><li>PET</li><li>PC</li><li>POM</li><li>EVA</li><li>SBS</li><li>POE</li><li>Jumbo Bag</li><li>Custom Compound</li></ul>
       <p class="hint">支持定制配方、OEM / ODM、原厂检测报告与 IMDG 合规包装，样品可快速寄送。</p>
     </section>
   </div>
@@ -158,7 +158,7 @@
     <div class="quote__intro">
       <h2 class="quote__title" id="quoteTitle" data-bind="quote.title">Request a Quote &amp; Loading Plan.</h2>
       <p class="quote__lead" data-bind="quote.lead">Share your target market, quantity and spec — I will send back CIF estimates, packing plan and lead time.</p>
-      <div class="quote__cta" id="quoteCta"></div>
+      <div class="quote__cta" id="quoteCta"><a class="btn btn--paper" href="https://wa.me/8617396340460" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa" xlink:href="#i-wa"></use></svg>WhatsApp me</a><a class="btn btn--paper" href="mailto:plastics02@dazitrade.com"><svg class="icon" aria-hidden="true"><use href="#i-mail" xlink:href="#i-mail"></use></svg>Email</a></div>
     </div>
     <div class="quote__aside">
       <div class="quote__stat"><b>≤1h</b><span>报价响应</span></div>
@@ -170,7 +170,7 @@
   <footer class="foot">
     <div class="foot__left">
       <span class="foot__sw" id="swStatus"><span class="net__dot"></span><span id="swText">离线缓存准备中…</span></span>
-      <span class="foot__ver">v<span id="verText">1.0.0</span> · <span id="year">2026</span></span>
+      <span class="foot__ver">v<span id="verText">1.9.25</span> · <span id="year">2026</span></span>
     </div>
     <div class="foot__right">
       <button class="btn btn--ghost btn--sm" id="updateBtn" type="button" hidden>发现新版本 · 点击更新</button>
@@ -185,13 +185,13 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/qr-tables.js?v=1.9.24"></script>
-<script src="js/qr.js?v=1.9.24"></script>
-<script src="js/vcard.js?v=1.9.24"></script>
-<script src="js/config.js?v=1.9.24"></script>
-<script src="js/i18n.js?v=1.9.24"></script>
-<script src="js/i18n-extra.js?v=1.9.24"></script>
-<script src="js/app.js?v=1.9.24"></script>
+<script src="js/qr-tables.js?v=1.9.25"></script>
+<script src="js/qr.js?v=1.9.25"></script>
+<script src="js/vcard.js?v=1.9.25"></script>
+<script src="js/config.js?v=1.9.25"></script>
+<script src="js/i18n.js?v=1.9.25"></script>
+<script src="js/i18n-extra.js?v=1.9.25"></script>
+<script src="js/app.js?v=1.9.25"></script>
 </body>
 </html>
 
