@@ -810,8 +810,6 @@ a { color: inherit; }
 
 .quote > * { position: relative; z-index: 1; }
 
-.eyebrow--onfill { color: rgba(27, 15, 8, 0.62); }
-.eyebrow--onfill span { color: rgba(27, 15, 8, 0.45); }
 
 .quote__title {
   margin: 0 0 14px;
