@@ -42,9 +42,6 @@
 
   --radius: 18px;
   --shadow-card: 0 34px 80px -46px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  /* 橙色外发光：每张卡片共用同一强度 */
-  --glow-card: 0 0 84px -26px rgba(255, 90, 31, 0.5);
-  --glow-panel: 0 0 60px -22px rgba(255, 90, 31, 0.42);
 }
 
 * { box-sizing: border-box; }
@@ -207,7 +204,7 @@ a { color: inherit; }
   background:
     linear-gradient(158deg, rgba(34, 34, 38, 0.96), rgba(16, 16, 19, 0.98) 62%),
     var(--ink-2);
-  box-shadow: var(--shadow-card), var(--glow-card);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
   animation: rise 0.65s cubic-bezier(0.16, 0.84, 0.34, 1) both;
 }
@@ -603,15 +600,25 @@ a { color: inherit; }
 }
 
 .panel {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 19px 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: linear-gradient(180deg, rgba(26, 26, 29, 0.62), rgba(15, 15, 18, 0.62));
-  box-shadow: var(--glow-panel);
+  overflow: hidden;
   animation: rise 0.65s cubic-bezier(0.16, 0.84, 0.34, 1) both;
   animation-delay: 0.06s;
+}
+
+/* 与首屏大卡同一条橙色顶线 */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--orange), rgba(255, 90, 31, 0.06) 68%);
 }
 
 .grid > .panel:nth-child(2) { animation-delay: 0.12s; }
@@ -792,7 +799,7 @@ a { color: inherit; }
   display: grid;
   gap: 18px;
   overflow: hidden;
-  box-shadow: 0 26px 60px -44px rgba(0, 0, 0, 0.9), 0 0 84px -26px rgba(255, 90, 31, 0.5);
+  box-shadow: 0 26px 60px -44px rgba(0, 0, 0, 0.9);
   animation: rise 0.65s cubic-bezier(0.16, 0.84, 0.34, 1) both;
   animation-delay: 0.22s;
 }
