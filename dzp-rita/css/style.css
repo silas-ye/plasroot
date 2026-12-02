@@ -888,8 +888,18 @@ a { color: inherit; }
   gap: 9px;
   padding: 12px 13px 13px;
   border-radius: 10px;
-  background: #f8f4ec;
-  box-shadow: 0 14px 30px -24px rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(242, 238, 230, 0.18);
+  background: linear-gradient(180deg, rgba(242, 238, 230, 0.09), rgba(242, 238, 230, 0.035));
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 26px -22px rgba(0, 0, 0, 0.9);
+}
+
+/* 不支持毛玻璃的浏览器：改用同一色系的实心渐变，避免变成全透明 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .qcard {
+    background: linear-gradient(180deg, rgba(52, 45, 37, 0.94), rgba(26, 23, 20, 0.96));
+  }
 }
 
 /* 店铺卡：整行铺开，横向排布，和上方四张方卡区分层次 */
@@ -924,7 +934,7 @@ a { color: inherit; }
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.1em;
-  color: #1b0f08;
+  color: rgba(242, 238, 230, 0.62);
 }
 
 .qcard__icon svg {
@@ -950,10 +960,10 @@ a { color: inherit; }
   width: 26px;
   height: 26px;
   padding: 0;
-  border: 1px solid rgba(27, 15, 8, 0.14);
+  border: 1px solid rgba(242, 238, 230, 0.16);
   border-radius: 7px;
-  background: rgba(255, 255, 255, 0.7);
-  color: rgba(27, 15, 8, 0.55);
+  background: rgba(242, 238, 230, 0.06);
+  color: rgba(242, 238, 230, 0.58);
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
@@ -989,7 +999,7 @@ a { color: inherit; }
   font-size: 15px;
   letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
-  color: #1b0f08;
+  color: #ffffff;
   overflow-wrap: anywhere;
 }
 
@@ -1000,10 +1010,10 @@ a { color: inherit; }
   align-items: center;
   gap: 4px;
   padding: 7px 10px;
-  border: 1px solid rgba(27, 15, 8, 0.2);
+  border: 1px solid rgba(242, 238, 230, 0.22);
   border-radius: 5px;
   background: transparent;
-  color: #1b0f08;
+  color: rgba(242, 238, 230, 0.86);
   font-family: var(--body);
   font-weight: 600;
   font-size: 10.5px;
@@ -1013,29 +1023,29 @@ a { color: inherit; }
   transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
-.mini:hover { border-color: #ff5a1f; color: #c8410b; }
+.mini:hover { border-color: #ff5a1f; color: #ff8a5c; }
 
 .mini--solid { background: #ff5a1f; border-color: #ff5a1f; color: #fff; }
 .mini--solid:hover { background: #e64d12; border-color: #e64d12; color: #fff; }
 
 /* 未填写时的占位卡：保留版式，但不假装有联系方式 */
 .qcard--todo {
-  background: #f1ebe0;
-  border: 1px dashed rgba(27, 15, 8, 0.2);
+  background: linear-gradient(180deg, rgba(242, 238, 230, 0.06), rgba(242, 238, 230, 0.025));
+  border: 1px solid rgba(242, 238, 230, 0.14);
   box-shadow: none;
 }
 /* 未填写的卡片显示浅灰占位文字；空的店铺通栏条直接收起 */
 .qcard--todo .qcard__value {
   display: block;
   font-family: var(--body);
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 400;
-  color: rgba(27, 15, 8, 0.42);
+  color: rgba(242, 238, 230, 0.8);
   letter-spacing: 0.02em;
 }
 
 .qcard--todo.qcard--wide { display: none; }
-.qcard--todo .qcard__icon svg { stroke: rgba(27, 15, 8, 0.24); }
+.qcard--todo .qcard__icon svg { stroke: rgba(242, 238, 230, 0.35); }
 
 /* 手机上就是 2×2，别把五张卡拉成一长列 */
 @media (min-width: 340px) {
@@ -1337,7 +1347,7 @@ a { color: inherit; }
     border-radius: 11px;
   }
 
-  .hero__contacts .qcard__label { font-size: 13px; font-weight: 800; letter-spacing: 0.05em; line-height: 1.2; color: #1b0f08; }
+  .hero__contacts .qcard__label { font-size: 13px; font-weight: 800; letter-spacing: 0.05em; line-height: 1.2; color: rgba(242, 238, 230, 0.62); }
   .hero__contacts .qcard__value { font-size: 15px; line-height: 1.35; letter-spacing: 0.02em; }
   .hero__contacts .qcard__btns { gap: 5px; margin-top: 2px; }
   .hero__contacts .qcard__btns .mini { font-size: 9.5px; padding: 2px 6px; line-height: 1.4; }
