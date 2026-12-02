@@ -782,30 +782,26 @@ a { color: inherit; }
   margin-top: 16px;
   padding: clamp(20px, 3.4vw, 38px);
   border-radius: 22px;
-  background:
-    radial-gradient(120% 90% at 100% 0%, rgba(255, 255, 255, 0.16), transparent 58%),
-    linear-gradient(158deg, #ff6a37, #e64d12 58%, #c8410b);
-  color: #1b0f08;
+  border: 1px solid rgba(242, 238, 230, 0.12);
+  background: linear-gradient(158deg, #2a2622, #14120f 62%, #0e0d0b);
+  color: #f2eee6;
   display: grid;
   gap: 18px;
   overflow: hidden;
-  box-shadow: 0 30px 70px -44px rgba(255, 90, 31, 0.9);
+  box-shadow: 0 26px 60px -44px rgba(0, 0, 0, 0.9);
   animation: rise 0.65s cubic-bezier(0.16, 0.84, 0.34, 1) both;
   animation-delay: 0.22s;
 }
 
-.quote::after {
+/* 顶部一条橙色亮线，取代原来的整块橙色 */
+.quote::before {
   content: '';
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.28;
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.16) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.16) 1px, transparent 1px);
-  background-size: 46px 46px;
-  -webkit-mask-image: radial-gradient(120% 100% at 0% 0%, #000, transparent 68%);
-  mask-image: radial-gradient(120% 100% at 0% 0%, #000, transparent 68%);
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #ff5a1f, rgba(255, 90, 31, 0));
 }
 
 .quote > * { position: relative; z-index: 1; }
@@ -818,7 +814,7 @@ a { color: inherit; }
   font-size: clamp(30px, 6.4vw, 46px);
   line-height: 1;
   letter-spacing: 0.002em;
-  color: #180d06;
+  color: #fdfaf5;
 }
 
 .quote__lead {
@@ -826,14 +822,14 @@ a { color: inherit; }
   max-width: 46ch;
   font-size: 13px;
   line-height: 1.75;
-  color: rgba(27, 15, 8, 0.78);
+  color: rgba(242, 238, 230, 0.68);
 }
 
 .quote__strong {
   margin: 0 0 18px;
   font-size: 12.5px;
   font-weight: 600;
-  color: #180d06;
+  color: #fdfaf5;
 }
 
 .quote__cta { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -844,7 +840,7 @@ a { color: inherit; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   padding-top: 14px;
-  border-top: 1px solid rgba(27, 15, 8, 0.18);
+  border-top: 1px solid rgba(242, 238, 230, 0.14);
 }
 
 .quote__stat { display: flex; flex-direction: column; gap: 3px; }
@@ -854,24 +850,25 @@ a { color: inherit; }
   font-weight: 700;
   font-size: 24px;
   line-height: 1;
-  color: #180d06;
+  color: #ff5a1f;
 }
 
 .quote__stat span {
   font-size: 9.5px;
   letter-spacing: 0.12em;
-  color: rgba(27, 15, 8, 0.6);
+  color: rgba(242, 238, 230, 0.52);
 }
 
 .btn--paper {
-  background: #fdf8f0;
-  border-color: rgba(27, 15, 8, 0.12);
-  color: #1b0f08;
-  box-shadow: 0 10px 22px -16px rgba(0, 0, 0, 0.7);
+  background: #ff5a1f;
+  border-color: #ff5a1f;
+  color: #160d06;
+  font-weight: 700;
+  box-shadow: 0 12px 26px -18px rgba(255, 90, 31, 0.9);
 }
 
-.btn--paper:hover { background: #fff; border-color: rgba(27, 15, 8, 0.24); }
-.btn--paper .icon { stroke: #e64d12; }
+.btn--paper:hover { background: #ff6f3b; border-color: #ff6f3b; color: #160d06; }
+.btn--paper .icon { stroke: #160d06; }
 
 /* 联系卡网格：手机 1 列 / 小屏 2 列 / 桌面 4 列 + 通栏店铺卡 */
 .quote__cards {
@@ -1069,7 +1066,7 @@ a { color: inherit; }
     gap: 16px;
     padding: 4px 0 4px 24px;
     border-top: 0;
-    border-left: 1px solid rgba(27, 15, 8, 0.22);
+    border-left: 1px solid rgba(242, 238, 230, 0.14);
   }
 
   .quote__stat b { font-size: 28px; }

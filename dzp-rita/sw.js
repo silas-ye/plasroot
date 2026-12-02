@@ -8,8 +8,8 @@
  * 改动页面后：把 VERSION 加一，用户端会出现「发现新版本」按钮。
  * ========================================================================= */
 
-var VERSION = 'v1.9.20';
-var BUILD = '1.9.20';
+var VERSION = 'v1.9.21';
+var BUILD = '1.9.21';
 var SLUG = 'dzp-rita';   // 多名片部署时由构建脚本注入（如 'wang'），保证同域下互不覆盖
 /* 本名片自己的目录前缀，由构建脚本注入。用来阻止根名片的 SW 接管子名片页面，
    否则子名片慢网时会回落到根名片的 index.html，先闪一下别人的内容。 */
@@ -21,14 +21,14 @@ var ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/style.css?v=1.9.20',
-  './js/config.js?v=1.9.20',
-  './js/i18n-extra.js?v=1.9.20',
-  './js/i18n.js?v=1.9.20',
-  './js/vcard.js?v=1.9.20',
-  './js/qr.js?v=1.9.20',
-  './js/qr-tables.js?v=1.9.20',
-  './js/app.js?v=1.9.20',
+  './css/style.css?v=1.9.21',
+  './js/config.js?v=1.9.21',
+  './js/i18n-extra.js?v=1.9.21',
+  './js/i18n.js?v=1.9.21',
+  './js/vcard.js?v=1.9.21',
+  './js/qr.js?v=1.9.21',
+  './js/qr-tables.js?v=1.9.21',
+  './js/app.js?v=1.9.21',
   './assets/avatar.png',
   './assets/brand-mark.png',
   './assets/logo-mark.svg',
