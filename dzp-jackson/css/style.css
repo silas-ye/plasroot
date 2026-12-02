@@ -123,6 +123,8 @@ a { color: inherit; }
   justify-content: space-between;
   gap: 12px;
   padding: 10px clamp(14px, 4vw, 30px);
+  /* 高度写死：安装按钮是 JS 后加的，出现时不能再把顶栏顶高 */
+  min-height: 54px;
   background: rgba(10, 10, 13, 0.78);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
