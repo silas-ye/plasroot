@@ -16,6 +16,7 @@
 """
 
 import datetime
+import base64
 import json
 from urllib.parse import urlparse
 import os
@@ -328,6 +329,7 @@ def main():
 
         bake_identity(target, card, defaults, is_root)
         bake_panels(target, card, defaults)
+        bake_inline_images(target)
         bake_identity_css(target)
         render_card(target, card, defaults, site_url, version, updated, is_root, site_path)
         for alias in card.get('aliases') or []:
@@ -474,6 +476,53 @@ def bake_panels(target, card, defaults):
         cta.append('<a class="btn btn--paper" href="%s" target="_blank" rel="noopener">%sOnline showroom</a>'
                    % (esc(website), icon('globe')))
     fill('quoteCta', ''.join(cta))
+
+    open(path, 'w', encoding='utf-8', newline='\n').write(html)
+
+
+
+# 小于这个体积的图片直接内联（base64 后约 +33%），省掉一次 3G 上的往返
+INLINE_LIMIT = 32 * 1024
+
+
+def bake_inline_images(target):
+    """把顶部 logo / 头像 / 密码页 logo 内联成 data URI。
+
+    这两张图只有 4–6 KB，但只要走一次请求，在 3G 上就要等 1 秒多：
+    文字先出来、logo 后蹦出来。内联后随 HTML 一起解析，首屏即完整。
+
+    按 img 标签定位（而不是按固定 src 字符串），这样重复构建、或者换了头像文件，
+    都会用当前文件内容重刷，不会残留旧图。
+    """
+    path = os.path.join(target, 'index.html')
+    if not os.path.exists(path):
+        return
+    html = open(path, encoding='utf-8').read()
+
+    targets = [
+        ('gate__mark', 'assets/brand-mark.png'),
+        ('brand__mark', 'assets/brand-mark.png'),
+        ('id="avatar"', 'assets/avatar.png'),
+    ]
+    cache = {}
+
+    for marker, rel in targets:
+        img_path = os.path.join(target, rel)
+        if not os.path.exists(img_path):
+            continue
+        size = os.path.getsize(img_path)
+        if size > INLINE_LIMIT:
+            print('  · %s 太大（%.1f KB），保留外部文件' % (rel, size / 1024.0))
+            continue
+        if rel not in cache:
+            raw = open(img_path, 'rb').read()
+            cache[rel] = 'data:image/png;base64,' + base64.b64encode(raw).decode('ascii')
+
+        pattern = r'(<img[^>]*%s[^>]*src=")[^"]*(")' % re.escape(marker)
+        html, n = re.subn(pattern, lambda m: m.group(1) + cache[rel] + m.group(2),
+                          html, count=1)
+        if n:
+            print('  · %s 内联（%.1f KB → %.1f KB base64）' % (rel, size / 1024.0, len(cache[rel]) / 1024.0))
 
     open(path, 'w', encoding='utf-8', newline='\n').write(html)
 
